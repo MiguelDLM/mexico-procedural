@@ -1,0 +1,26 @@
+México Procedural
+Copyright 2026 México Procedural contributors
+https://github.com/MiguelDLM/mexico-procedural  (planned location)
+
+This repository contains material under several licenses; see README.md
+("Licensing at a glance"), docs/policies/licensing.md and REUSE.toml.
+
+ATTRIBUTION FOR GENERATED ASSETS (CC-BY-4.0)
+--------------------------------------------
+Every asset generated with México Procedural is licensed under CC-BY-4.0.
+When you use one (in a game, mod, render, animation or any other work), give
+credit in your credits screen, description page or documentation, e.g.:
+
+    "<Asset name>" by <authors>, from México Procedural
+    (https://github.com/MiguelDLM/mexico-procedural), licensed CC-BY-4.0.
+
+If you use many assets, one line is enough:
+
+    3D assets from México Procedural (https://github.com/MiguelDLM/mexico-procedural)
+    by its contributors, licensed CC-BY-4.0. Full list: <link or file>.
+
+The exporter writes this text, with the exact authors of every asset used, to
+ATTRIBUTION.txt next to the exported files and to the glTF "asset.copyright"
+field, so you do not need to compile it by hand.
+
+You must also indicate if you modified the asset (e.g. "modified").

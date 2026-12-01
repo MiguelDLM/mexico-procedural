@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MiguelDLM/mexico-procedural/schemas/asset.schema.json",
+  "title": "México Procedural asset package (asset.toml), schema 1",
+  "description": "Validated after parsing asset.toml with tomllib. See docs/specs/asset-spec.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "category",
+    "version",
+    "status",
+    "recipe",
+    "name",
+    "description",
+    "tags",
+    "regions",
+    "authors",
+    "budget",
+    "parts",
+    "references",
+    "changelog"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/snake_id"
+    },
+    "category": {
+      "enum": [
+        "comercio_ambulante",
+        "mobiliario",
+        "mobiliario_urbano",
+        "senalizacion",
+        "infraestructura",
+        "vivienda",
+        "arquitectura_comercial",
+        "vehiculos",
+        "decoracion"
+      ]
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "replaced_by": {
+      "$ref": "#/$defs/snake_id"
+    },
+    "recipe": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.py$"
+    },
+    "name": {
+      "$ref": "#/$defs/i18n_text"
+    },
+    "description": {
+      "$ref": "#/$defs/i18n_text"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9áéíóúüñ][a-z0-9áéíóúüñ _-]{0,39}$"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^MX(-[A-Z]{3})?$"
+      }
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1500,
+          "maximum": 2100
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1500,
+          "maximum": 2100
+        }
+      }
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "roles"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "github": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "recipe",
+                "references",
+                "textures",
+                "review",
+                "font"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lod0",
+        "texel_density"
+      ],
+      "properties": {
+        "lod0": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lod1": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lod2": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "texel_density": {
+          "enum": [
+            128,
+            256,
+            512,
+            1024,
+            2048
+          ]
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "sockets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "purpose"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^SOCKET_[a-z][a-z0-9_]{0,47}$"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "uses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/snake_id"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[\\^~]?\\d+(\\.\\d+){0,2}$"
+          }
+        }
+      }
+    },
+    "brand_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "width_m",
+          "height_m"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "citation",
+          "used_for"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "standard",
+              "plan",
+              "measurement",
+              "photo",
+              "literature",
+              "catalogue",
+              "estimate"
+            ]
+          },
+          "citation": {
+            "type": "string",
+            "minLength": 10
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string",
+            "description": "SPDX id or 'cited-only' when nothing was copied into the repository."
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^references/[A-Za-z0-9._-]+$"
+          },
+          "used_for": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "file"
+              ]
+            },
+            "then": {
+              "required": [
+                "license"
+              ],
+              "properties": {
+                "license": {
+                  "enum": [
+                    "CC0-1.0",
+                    "CC-BY-4.0"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "changelog": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "date",
+          "summary"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/$defs/semver"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "snake_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 48
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "i18n_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "es",
+        "en"
+      ],
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role",
+        "collision",
+        "physics_material",
+        "mass",
+        "joint",
+        "detachable"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/snake_id"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z_]{1,31}$"
+        },
+        "repeat": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            {
+              "$ref": "#/$defs/snake_id"
+            }
+          ]
+        },
+        "collision": {
+          "enum": [
+            "none",
+            "box",
+            "sphere",
+            "capsule",
+            "cylinder",
+            "convex",
+            "convex_decomposition",
+            "mesh"
+          ]
+        },
+        "physics_material": {
+          "enum": [
+            "aluminio",
+            "acero",
+            "lamina_galvanizada",
+            "plastico_pp",
+            "madera",
+            "vidrio",
+            "concreto",
+            "mamposteria",
+            "lona",
+            "ceramica",
+            "caucho",
+            "espuma"
+          ]
+        },
+        "mass": {
+          "oneOf": [
+            {
+              "const": "derived"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kg"
+              ],
+              "properties": {
+                "kg": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "joint": {
+          "enum": [
+            "root",
+            "fixed",
+            "hinge",
+            "slider",
+            "ball",
+            "free"
+          ]
+        },
+        "detachable": {
+          "type": "boolean"
+        },
+        "break_impulse": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "parent": {
+          "$ref": "#/$defs/snake_id"
+        },
+        "parent_socket": {
+          "type": "string",
+          "pattern": "^SOCKET_[a-z][a-z0-9_]{0,47}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "detachable": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "break_impulse"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

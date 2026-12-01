@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Blender: .blend files are never a source of truth in this repository
+# (see docs/security/threat-model.md). Local scratch files only.
+*.blend
+*.blend[0-9]
+
+# Build outputs
+build/
+dist/
+out/
+*.zip
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Agent tooling (never committed)
+.claude/
+.cursor/
+
+# Local reference files (SketchUp .skp, etc. — never committed)
+references/
+*.skp

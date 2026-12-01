@@ -1,0 +1,249 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Render material catalogue (PBR metallic-roughness). Colours are linear RGB.
+# `pattern` selects a procedural detail layer built by the Blender layer:
+#   none | hammered (hammered aluminium) | moulded (fine plastic texture) | brushed | painted_metal | vinyl
+# `scale` = pattern feature size in metres.
+
+[aluminio_liso]
+base_color = [0.72, 0.73, 0.74]
+metallic = 1.0
+roughness = 0.32
+pattern = "brushed"
+scale = 0.002
+
+[aluminio_martillado]
+base_color = [0.70, 0.71, 0.72]
+metallic = 1.0
+roughness = 0.28
+pattern = "hammered"
+scale = 0.012
+
+[acero_cromado]
+base_color = [0.80, 0.80, 0.80]
+metallic = 1.0
+roughness = 0.12
+pattern = "none"
+
+[acero_pintado_cafe]
+base_color = [0.13, 0.065, 0.035]
+metallic = 0.0
+roughness = 0.45
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_pintado_gris]
+base_color = [0.25, 0.26, 0.27]
+metallic = 0.0
+roughness = 0.45
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_pintado_negro]
+base_color = [0.02, 0.02, 0.022]
+metallic = 0.0
+roughness = 0.42
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_pintado_rojo]
+base_color = [0.45, 0.02, 0.02]
+metallic = 0.0
+roughness = 0.4
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_pintado_amarillo]
+base_color = [0.85, 0.55, 0.0]
+metallic = 0.0
+roughness = 0.4
+pattern = "painted_metal"
+scale = 0.02
+
+[plastico_blanco]
+base_color = [0.80, 0.80, 0.78]
+metallic = 0.0
+roughness = 0.42
+pattern = "moulded"
+scale = 0.003
+
+[plastico_rojo]
+base_color = [0.55, 0.015, 0.015]
+metallic = 0.0
+roughness = 0.4
+pattern = "moulded"
+scale = 0.003
+
+[plastico_azul]
+base_color = [0.01, 0.08, 0.40]
+metallic = 0.0
+roughness = 0.4
+pattern = "moulded"
+scale = 0.003
+
+[plastico_verde]
+base_color = [0.02, 0.25, 0.05]
+metallic = 0.0
+roughness = 0.4
+pattern = "moulded"
+scale = 0.003
+
+[plastico_amarillo]
+base_color = [0.85, 0.60, 0.01]
+metallic = 0.0
+roughness = 0.4
+pattern = "moulded"
+scale = 0.003
+
+[plastico_naranja]
+base_color = [0.80, 0.20, 0.01]
+metallic = 0.0
+roughness = 0.4
+pattern = "moulded"
+scale = 0.003
+
+[plastico_negro]
+base_color = [0.02, 0.02, 0.02]
+metallic = 0.0
+roughness = 0.5
+pattern = "moulded"
+scale = 0.003
+
+[plastico_beige]
+base_color = [0.68, 0.58, 0.42]
+metallic = 0.0
+roughness = 0.48
+pattern = "moulded"
+scale = 0.003
+
+[vinil_rojo]
+base_color = [0.40, 0.01, 0.01]
+metallic = 0.0
+roughness = 0.35
+pattern = "vinyl"
+scale = 0.004
+
+[vinil_negro]
+base_color = [0.015, 0.015, 0.015]
+metallic = 0.0
+roughness = 0.38
+pattern = "vinyl"
+scale = 0.004
+
+[hule_negro]
+base_color = [0.012, 0.012, 0.012]
+metallic = 0.0
+roughness = 0.85
+pattern = "none"
+
+[lamina_galvanizada]
+base_color = [0.58, 0.60, 0.62]
+metallic = 0.85
+roughness = 0.42
+pattern = "brushed"
+scale = 0.008
+
+[senal_amarillo]
+base_color = [0.90, 0.62, 0.01]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_blanco]
+base_color = [0.85, 0.85, 0.84]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_rojo]
+base_color = [0.52, 0.015, 0.015]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_verde]
+base_color = [0.015, 0.22, 0.06]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_azul]
+base_color = [0.01, 0.09, 0.42]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_cafe]
+base_color = [0.16, 0.075, 0.03]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_naranja]
+base_color = [0.85, 0.22, 0.01]
+metallic = 0.0
+roughness = 0.25
+pattern = "none"
+
+[senal_negro]
+base_color = [0.018, 0.018, 0.018]
+metallic = 0.0
+roughness = 0.30
+pattern = "none"
+
+[concreto_aparente]
+base_color = [0.46, 0.45, 0.43]
+metallic = 0.0
+roughness = 0.85
+pattern = "moulded"
+scale = 0.08
+
+[aplanado_pintado]
+base_color = [0.78, 0.76, 0.72]
+metallic = 0.0
+roughness = 0.85
+pattern = "moulded"
+scale = 0.04
+
+[aplanado_terracota]
+base_color = [0.55, 0.24, 0.14]
+metallic = 0.0
+roughness = 0.85
+pattern = "moulded"
+scale = 0.04
+
+[vidrio_claro]
+base_color = [0.16, 0.26, 0.28]
+metallic = 0.05
+roughness = 0.06
+alpha = 0.40
+pattern = "none"
+
+[tabique_rojo]
+base_color = [0.42, 0.14, 0.08]
+metallic = 0.0
+roughness = 0.90
+pattern = "moulded"
+scale = 0.06
+
+[block_gris]
+base_color = [0.38, 0.38, 0.37]
+metallic = 0.0
+roughness = 0.92
+pattern = "moulded"
+scale = 0.08
+
+[balasto_ferreo]
+base_color = [0.22, 0.21, 0.20]
+metallic = 0.0
+roughness = 0.95
+pattern = "hammered"
+scale = 0.05
+
+[acero_oxidado]
+base_color = [0.22, 0.11, 0.06]
+metallic = 0.70
+roughness = 0.65
+pattern = "brushed"
+scale = 0.01

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC0-1.0
+schema_version = "1.0.0"
+
+id = "mexico_procedural"
+version = "0.1.0"
+name = "México Procedural"
+tagline = "Procedural, game-ready assets of Mexican streets and homes"
+maintainer = "México Procedural contributors"
+type = "add-on"
+website = "https://github.com/MiguelDLM/mexico-procedural"
+
+tags = ["Add Mesh", "Modeling", "Game Engine"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 México Procedural contributors"]
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/", "/.git/", "/.github/", "/docs/", "/tests/", "/tools/", "/schemas/",
+  "*.blend", "*.blend1", "/.venv/", "/.pytest_cache/",
+]

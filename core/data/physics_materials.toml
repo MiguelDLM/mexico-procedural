@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Approximate physical properties (docs/specs/game-readiness.md#physics-materials).
+# density in kg/m³; friction and restitution are engine hints.
+
+[aluminio]
+density = 2700
+friction = 0.45
+restitution = 0.25
+
+[acero]
+density = 7850
+friction = 0.5
+restitution = 0.2
+
+[lamina_galvanizada]
+density = 7850
+friction = 0.5
+restitution = 0.15
+
+[plastico_pp]
+density = 905
+friction = 0.4
+restitution = 0.35
+
+[madera]
+density = 600
+friction = 0.5
+restitution = 0.3
+
+[vidrio]
+density = 2500
+friction = 0.4
+restitution = 0.1
+
+[concreto]
+density = 2400
+friction = 0.7
+restitution = 0.05
+
+[mamposteria]
+density = 1800
+friction = 0.7
+restitution = 0.05
+
+[lona]
+density = 450
+friction = 0.6
+restitution = 0.0
+
+[ceramica]
+density = 2300
+friction = 0.5
+restitution = 0.1
+
+[caucho]
+density = 1100
+friction = 0.9
+restitution = 0.6
+
+[espuma]
+# Upholstery foam with vinyl cover (stool cushions); density of the foam.
+density = 60
+friction = 0.8
+restitution = 0.3
