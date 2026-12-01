@@ -25,6 +25,7 @@ out/
 .claude/
 .cursor/
 
-# Local reference files (SketchUp .skp, etc. — never committed)
+# Local reference files & downloader tool (SketchUp / 3D Warehouse — never committed)
 references/
 *.skp
+tools/warehouse_ref.py
