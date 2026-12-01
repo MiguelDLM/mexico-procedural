@@ -24,7 +24,7 @@ extras, X-hinge constraints); `tools.check` (FILES, SCHEMA, POLICY, BUILD, GOLDE
 
 ## Phase 2 — Vertical slice of assets — 🟡 5 of 7 assets
 Done (v0.1.0, `draft`): `olla_tamales`, `mesa_plastica`, `silla_plastica`, `silla_plegable_metal`,
-`banco_metalico`. Next: `puesto_tacos` (needs `[[uses]]` composition in the core), `triciclo_vendedor`;
+`banco_metalico`. Next: `puesto_tacos` (`[[uses]]` composition is available), `triciclo_vendedor`;
 then LODs, engine export profiles (UCX_/-colonly names), `ATTRIBUTION.txt`, pure-Python glTF writer, and
 replacing `estimate` references with measured samples or data sheets.
 

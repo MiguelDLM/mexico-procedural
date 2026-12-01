@@ -29,6 +29,18 @@ def euler_matrix(rx: float = 0.0, ry: float = 0.0, rz: float = 0.0) -> np.ndarra
     return mz @ my @ mx
 
 
+def matrix_euler(m) -> tuple:
+    """Inverse of ``euler_matrix``: XYZ Euler angles in degrees of a rotation matrix."""
+    s = max(-1.0, min(1.0, -float(m[2][0])))
+    if abs(s) > 1.0 - 1e-9:                       # gimbal lock: put the whole twist on X
+        rx, ry, rz = math.atan2(-m[1][2], m[1][1]), math.asin(s), 0.0
+    else:
+        rx = math.atan2(m[2][1], m[2][2])
+        ry = math.asin(s)
+        rz = math.atan2(m[1][0], m[0][0])
+    return tuple(round(math.degrees(a), 9) + 0.0 for a in (rx, ry, rz))
+
+
 def axis_angle_matrix(axis, angle_deg: float) -> np.ndarray:
     a = _as_vec3(axis)
     a = a / np.linalg.norm(a)

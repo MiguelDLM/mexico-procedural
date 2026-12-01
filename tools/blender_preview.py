@@ -24,8 +24,9 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def load_addon():
-    spec = importlib.util.spec_from_file_location("mexico_procedural", REPO / "__init__.py",
-                                                  submodule_search_locations=[str(REPO)])
+    spec = importlib.util.spec_from_file_location(
+        "mexico_procedural", REPO / "__init__.py", submodule_search_locations=[str(REPO)]
+    )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["mexico_procedural"] = mod
     spec.loader.exec_module(mod)
@@ -42,9 +43,11 @@ def setup_scene(scene):
             continue
     scene.render.resolution_x = scene.render.resolution_y = 720
     scene.render.film_transparent = False
-    scene.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in
-                                                             scene.view_settings.bl_rna.properties[
-                                                                 "view_transform"].enum_items] else "Filmic"
+    scene.view_settings.view_transform = (
+        "AgX"
+        if "AgX" in [i.identifier for i in scene.view_settings.bl_rna.properties["view_transform"].enum_items]
+        else "Filmic"
+    )
     world = bpy.data.worlds.new("mxp_world")
     world.use_nodes = True
     nt = world.node_tree
@@ -97,7 +100,7 @@ def frame_camera(scene, lo, hi, azimuth=-35.0, elevation=22.0):
 
 
 def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--colliders", action="store_true")
@@ -122,8 +125,7 @@ def main():
     overrides = {}
     for s in args.set:
         k, v = s.split("=", 1)
-        overrides[k] = float(v) if v.replace(".", "", 1).replace("-", "", 1).isdigit() else \
-            (v == "True" if v in ("True", "False") else v)
+        overrides[k] = v  # coerced per asset from the parameter type below
 
     for target in targets:
         asset_id, _, preset = target.partition(":")
@@ -135,7 +137,9 @@ def main():
             bpy.data.objects["ground"].hide_render = True
         asset = library.get(asset_id)
         vals = dict(asset.presets[preset]["params"]) if preset else {}
-        vals.update(overrides)
+        for k, v in overrides.items():
+            kind = type(asset.params.specs[k]).__name__ if k in asset.params.specs else "Choice"
+            vals[k] = {"Int": int, "Float": float, "Bool": lambda x: x in ("True", "true", "1")}.get(kind, str)(v)
         root = build.add_asset(bpy.context, asset_id, vals)
         if args.colliders:
             root["mxp_show_colliders"] = True
@@ -150,8 +154,13 @@ def main():
             for ob in [root] + list(root.children_recursive):
                 ob.hide_viewport = False
                 ob.select_set(True)
-            bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), use_selection=True, export_extras=True,
-                                      export_yup=True, export_apply=False)
+            bpy.ops.export_scene.gltf(
+                filepath=str(out / f"{name}.glb"),
+                use_selection=True,
+                export_extras=True,
+                export_yup=True,
+                export_apply=False,
+            )
         if not args.no_render:
             scene.render.filepath = str(out / f"{name}.png")
             bpy.ops.render.render(write_still=True)

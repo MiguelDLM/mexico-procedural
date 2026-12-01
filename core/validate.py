@@ -18,7 +18,7 @@ def check_assembly(asset: AssetDef, asm: Assembly, values) -> list[str]:
     """Return a list of problems (empty = OK). ``values`` is the resolved Values used to build."""
     errs: list[str] = []
     declared = {p["name"]: p for p in asset.meta["parts"]}
-    built = {p.name for p in asm.parts}
+    built = {p.name for p in asm.parts if p.meta is None}    # used assets declare their own
     for name in built - declared.keys():
         errs.append(f"part {name!r} built but not declared in asset.toml")
     for name, pm in declared.items():
@@ -35,7 +35,7 @@ def check_assembly(asset: AssetDef, asm: Assembly, values) -> list[str]:
             errs.append(f"part {p.object_name!r}: parent {p.parent!r} does not exist")
         if p.material not in materials():
             errs.append(f"part {p.object_name!r}: material {p.material!r} not in core/data/materials.toml")
-        if p.texture is not None and not (asset.path / p.texture).is_file():
+        if p.texture is not None and not ((p.source or asset.path) / p.texture).is_file():
             errs.append(f"part {p.object_name!r}: texture {p.texture!r} not found")
         if p.mesh.vertex_count == 0:
             errs.append(f"part {p.object_name!r} is empty")
@@ -60,7 +60,7 @@ def check_assembly(asset: AssetDef, asm: Assembly, values) -> list[str]:
 def part_mass(asset: AssetDef, asm: Assembly, object_name: str) -> float:
     """Mass in kg: declared value, or volume × density for ``mass = "derived"``."""
     part = asm.get(object_name)
-    pm = asset.part_meta(part.name)
+    pm = part.meta or asset.part_meta(part.name)
     m = pm["mass"]
     if isinstance(m, dict):
         return float(m["kg"])

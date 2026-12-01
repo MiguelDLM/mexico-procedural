@@ -23,7 +23,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from core import loader, policy, validate  # noqa: E402
+from core import compose, loader, policy, validate  # noqa: E402
 from core.geometry import geometry_digest  # noqa: E402
 
 SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", ".ruff_cache", "build", "dist", "out"}
@@ -101,6 +101,13 @@ def chk_schema(r: Result, assets):
                 pr = tomllib.load(f)
             if "params" not in pr or "preset" not in pr:
                 r.errors.append(f"{asset_id}: preset {pp.name} needs [preset] and [params]")
+
+
+    metas = {}
+    for asset_id, path in loader.discover().items():
+        with open(path / "asset.toml", "rb") as f:
+            metas[asset_id] = tomllib.load(f)
+    r.errors.extend(compose.check_graph(metas))
 
 
 def chk_policy(r: Result, assets):

@@ -29,3 +29,9 @@ out/
 references/
 *.skp
 tools/warehouse_ref.py
+
+# Local secrets (API tokens) — never committed
+.env
+.env.*
+!.env.example
+tools/sketchfab_ref.py

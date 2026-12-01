@@ -247,8 +247,8 @@ def generate(root, values: dict | None = None, seed: int | None = None):
     prefix = asset.id
 
     for part in asm.parts:
-        tex_path = str(asset.path / part.texture) if part.texture else None
-        key = (id(part.mesh), tex_path)
+        tex_path = str((part.source or asset.path) / part.texture) if part.texture else None
+        key = (id(part.mesh), tex_path, part.material)
         if key not in meshes:
             mat = materials.get(part.material, tex_path)
             uv_bounds = part.uv_bounds
@@ -279,8 +279,10 @@ def generate(root, values: dict | None = None, seed: int | None = None):
         ob.matrix_parent_inverse = Matrix.Identity(4)
         ob.matrix_basis = to_matrix(np.linalg.inv(parent_m) @ part.matrix())
 
-        pm = asset.part_meta(part.name)
+        pm = part.meta or asset.part_meta(part.name)
         ob["mxp_asset"] = asset.id
+        if part.asset_id:
+            ob["mxp_used_asset"] = part.asset_id
         ob["mxp_asset_version"] = asset.meta["version"]
         ob["mxp_part"] = part.name
         ob["mxp_role"] = pm["role"]

@@ -5,6 +5,7 @@
 # `pattern` selects a procedural detail layer built by the Blender layer:
 #   none | hammered (hammered aluminium) | moulded (fine plastic texture) | brushed | painted_metal | vinyl
 # `scale` = pattern feature size in metres.
+# `texture` = tiling albedo + normal maps from core/textures.py (replaces `pattern`; also exported in glTF).
 
 [aluminio_liso]
 base_color = [0.72, 0.73, 0.74]
@@ -193,6 +194,7 @@ roughness = 0.30
 pattern = "none"
 
 [concreto_aparente]
+texture = "concreto"
 base_color = [0.46, 0.45, 0.43]
 metallic = 0.0
 roughness = 0.85
@@ -200,6 +202,7 @@ pattern = "moulded"
 scale = 0.08
 
 [aplanado_pintado]
+texture = "aplanado"
 base_color = [0.78, 0.76, 0.72]
 metallic = 0.0
 roughness = 0.85
@@ -207,6 +210,7 @@ pattern = "moulded"
 scale = 0.04
 
 [aplanado_terracota]
+texture = "aplanado"
 base_color = [0.55, 0.24, 0.14]
 metallic = 0.0
 roughness = 0.85
@@ -221,6 +225,7 @@ alpha = 0.40
 pattern = "none"
 
 [tabique_rojo]
+texture = "ladrillo"
 base_color = [0.42, 0.14, 0.08]
 metallic = 0.0
 roughness = 0.90
@@ -228,6 +233,7 @@ pattern = "moulded"
 scale = 0.06
 
 [block_gris]
+texture = "block"
 base_color = [0.38, 0.38, 0.37]
 metallic = 0.0
 roughness = 0.92
@@ -247,3 +253,383 @@ metallic = 0.70
 roughness = 0.65
 pattern = "brushed"
 scale = 0.01
+
+[acero_pintado_blanco]
+base_color = [0.80, 0.80, 0.78]
+metallic = 0.0
+roughness = 0.40
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_pintado_verde]
+base_color = [0.03, 0.12, 0.06]
+metallic = 0.0
+roughness = 0.42
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_corrugado]
+# Hot-rolled reinforcing bar with mill scale and light surface rust.
+base_color = [0.17, 0.12, 0.09]
+metallic = 0.65
+roughness = 0.70
+pattern = "hammered"
+scale = 0.004
+
+[alambre_recocido]
+# Annealed black tie wire / stirrups.
+base_color = [0.10, 0.10, 0.10]
+metallic = 0.70
+roughness = 0.55
+pattern = "brushed"
+scale = 0.004
+
+[madera_viga]
+texture = "madera"
+base_color = [0.30, 0.17, 0.08]
+metallic = 0.0
+roughness = 0.80
+pattern = "brushed"
+scale = 0.03
+
+[madera_cimbra]
+texture = "madera"
+# Weathered formwork boards (polín / duela de cimbra) with concrete splashes.
+base_color = [0.42, 0.33, 0.22]
+metallic = 0.0
+roughness = 0.90
+pattern = "brushed"
+scale = 0.03
+
+[piedra_caliza]
+texture = "piedra"
+# Light, weathered limestone (Yucatán albarradas, Bajío fieldstone).
+base_color = [0.55, 0.52, 0.45]
+metallic = 0.0
+roughness = 0.95
+pattern = "hammered"
+scale = 0.06
+
+[piedra_braza]
+texture = "piedra"
+# Dark basalt rubble stone (piedra braza) used for foundations and masonry walls.
+base_color = [0.13, 0.12, 0.11]
+metallic = 0.0
+roughness = 0.92
+pattern = "hammered"
+scale = 0.05
+
+[cantera_rosa]
+texture = "piedra"
+base_color = [0.52, 0.30, 0.24]
+metallic = 0.0
+roughness = 0.90
+pattern = "moulded"
+scale = 0.05
+
+[mortero_cemento]
+texture = "concreto"
+base_color = [0.40, 0.39, 0.37]
+metallic = 0.0
+roughness = 0.95
+pattern = "moulded"
+scale = 0.02
+
+[poliestireno]
+# Expanded polystyrene (EPS) blocks such as lightweight slab infill.
+base_color = [0.85, 0.85, 0.83]
+metallic = 0.0
+roughness = 0.95
+pattern = "vinyl"
+scale = 0.004
+
+[pet_verde]
+# Translucent green PET (soft-drink bottles); lets whatever is inside show through.
+base_color = [0.05, 0.45, 0.16]
+metallic = 0.0
+roughness = 0.08
+alpha = 0.35
+pattern = "none"
+
+[vidrio_verde]
+base_color = [0.02, 0.20, 0.07]
+metallic = 0.05
+roughness = 0.05
+alpha = 0.75
+pattern = "none"
+
+[vidrio_ambar]
+base_color = [0.28, 0.10, 0.01]
+metallic = 0.05
+roughness = 0.05
+alpha = 0.75
+pattern = "none"
+
+[tabique_pieza]
+# Fired clay of individually modelled bricks (the joints are geometry).
+texture = "barro"
+base_color = [0.42, 0.14, 0.08]
+metallic = 0.0
+roughness = 0.90
+
+[block_pieza]
+texture = "concreto"
+base_color = [0.38, 0.38, 0.37]
+metallic = 0.0
+roughness = 0.92
+
+[acero_pintado_azul]
+base_color = [0.02, 0.07, 0.25]
+metallic = 0.0
+roughness = 0.42
+pattern = "painted_metal"
+scale = 0.02
+
+[acero_inoxidable]
+base_color = [0.55, 0.56, 0.57]
+metallic = 1.0
+roughness = 0.28
+pattern = "brushed"
+scale = 0.003
+
+[cobre_martillado]
+base_color = [0.72, 0.30, 0.14]
+metallic = 1.0
+roughness = 0.34
+pattern = "hammered"
+scale = 0.035
+
+[lona_roja]
+base_color = [0.48, 0.02, 0.02]
+metallic = 0.0
+roughness = 0.75
+pattern = "vinyl"
+scale = 0.003
+
+[lona_blanca]
+base_color = [0.78, 0.77, 0.73]
+metallic = 0.0
+roughness = 0.75
+pattern = "vinyl"
+scale = 0.003
+
+[lona_verde]
+base_color = [0.02, 0.18, 0.07]
+metallic = 0.0
+roughness = 0.75
+pattern = "vinyl"
+scale = 0.003
+
+[lona_azul]
+base_color = [0.02, 0.08, 0.32]
+metallic = 0.0
+roughness = 0.75
+pattern = "vinyl"
+scale = 0.003
+
+[lona_amarilla]
+base_color = [0.80, 0.50, 0.02]
+metallic = 0.0
+roughness = 0.75
+pattern = "vinyl"
+scale = 0.003
+
+[aplanado_amarillo]
+texture = "aplanado"
+base_color = [0.75, 0.46, 0.07]
+metallic = 0.0
+roughness = 0.85
+
+[aplanado_azul]
+texture = "aplanado"
+base_color = [0.10, 0.28, 0.48]
+metallic = 0.0
+roughness = 0.85
+
+[aplanado_verde]
+texture = "aplanado"
+base_color = [0.16, 0.40, 0.24]
+metallic = 0.0
+roughness = 0.85
+
+[aplanado_rosa]
+texture = "aplanado"
+base_color = [0.62, 0.18, 0.22]
+metallic = 0.0
+roughness = 0.85
+
+[aplanado_rojo]
+texture = "aplanado"
+base_color = [0.36, 0.04, 0.03]
+metallic = 0.0
+roughness = 0.85
+
+[madera_corte]
+# End grain of a butcher's block.
+texture = "barro"
+base_color = [0.42, 0.24, 0.11]
+metallic = 0.0
+roughness = 0.70
+
+[carne_roja]
+base_color = [0.30, 0.02, 0.02]
+metallic = 0.0
+roughness = 0.45
+pattern = "moulded"
+scale = 0.02
+
+[carne_grasa]
+base_color = [0.72, 0.48, 0.40]
+metallic = 0.0
+roughness = 0.50
+pattern = "moulded"
+scale = 0.02
+
+[carne_dorada]
+# Fried pork (carnitas).
+base_color = [0.30, 0.10, 0.025]
+metallic = 0.0
+roughness = 0.40
+pattern = "moulded"
+scale = 0.015
+
+[manteca_caliente]
+base_color = [0.45, 0.22, 0.03]
+metallic = 0.0
+roughness = 0.08
+pattern = "none"
+
+[pollo_asado]
+base_color = [0.50, 0.17, 0.025]
+metallic = 0.0
+roughness = 0.35
+pattern = "moulded"
+scale = 0.025
+
+[carbon_vegetal]
+base_color = [0.012, 0.011, 0.010]
+metallic = 0.0
+roughness = 0.90
+pattern = "hammered"
+scale = 0.02
+
+[vidrio_vitrina]
+# Clean display glass: nearly invisible so the goods behind it read clearly.
+base_color = [0.55, 0.66, 0.68]
+metallic = 0.0
+roughness = 0.03
+alpha = 0.10
+pattern = "none"
+
+# Back-lit materials: emission uses the base colour; strength in the Principled emission slot.
+
+[luz_led]
+base_color = [0.95, 0.95, 0.90]
+metallic = 0.0
+roughness = 0.3
+emission = 6.0
+pattern = "none"
+
+[acrilico_luminoso]
+base_color = [0.92, 0.92, 0.86]
+metallic = 0.0
+roughness = 0.35
+emission = 1.6
+pattern = "none"
+
+[lona_roja_luz]
+base_color = [0.48, 0.02, 0.02]
+metallic = 0.0
+roughness = 0.6
+emission = 1.1
+pattern = "none"
+
+[lona_azul_luz]
+base_color = [0.02, 0.08, 0.4]
+metallic = 0.0
+roughness = 0.6
+emission = 1.1
+pattern = "none"
+
+[lona_amarilla_luz]
+base_color = [0.8, 0.58, 0.03]
+metallic = 0.0
+roughness = 0.6
+emission = 1.1
+pattern = "none"
+
+[lona_verde_luz]
+base_color = [0.03, 0.3, 0.08]
+metallic = 0.0
+roughness = 0.6
+emission = 1.1
+pattern = "none"
+
+[lona_blanca_luz]
+base_color = [0.85, 0.84, 0.8]
+metallic = 0.0
+roughness = 0.6
+emission = 1.1
+pattern = "none"
+
+[acero_pintado_naranja]
+base_color = [0.80, 0.22, 0.02]
+metallic = 0.0
+roughness = 0.40
+pattern = "painted_metal"
+scale = 0.02
+
+[pet_garrafon_azul]
+# Translucent blue-tinted polycarbonate/PET of 20 L water jugs.
+base_color = [0.30, 0.46, 0.72]
+metallic = 0.0
+roughness = 0.08
+alpha = 0.55
+pattern = "none"
+
+[pet_garrafon_claro]
+# Older, clear-to-amber jugs.
+base_color = [0.62, 0.52, 0.34]
+metallic = 0.0
+roughness = 0.10
+alpha = 0.50
+pattern = "none"
+
+[vinil_hielo]
+base_color = [0.30, 0.58, 0.85]
+metallic = 0.0
+roughness = 0.35
+pattern = "none"
+
+[luz_roja]
+base_color = [0.9, 0.05, 0.03]
+metallic = 0.0
+roughness = 0.2
+emission = 4.0
+pattern = "none"
+
+[luz_ambar]
+base_color = [1.0, 0.55, 0.02]
+metallic = 0.0
+roughness = 0.2
+emission = 4.0
+pattern = "none"
+
+[luz_verde]
+base_color = [0.05, 0.85, 0.30]
+metallic = 0.0
+roughness = 0.2
+emission = 4.0
+pattern = "none"
+
+[lente_oscura]
+base_color = [0.04, 0.03, 0.03]
+metallic = 0.0
+roughness = 0.12
+pattern = "none"
+
+[laton_pulido]
+base_color = [0.72, 0.52, 0.18]
+metallic = 1.0
+roughness = 0.28
+pattern = "none"

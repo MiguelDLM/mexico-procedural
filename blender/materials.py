@@ -7,7 +7,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import bpy
+import numpy as np
 
+from ..core import textures
 from ..core.catalogs import materials as catalogue
 
 PREFIX = "MXP_"
@@ -31,6 +33,10 @@ def get(name: str, texture_path: str | None = None) -> bpy.types.Material:
     alpha = spec.get("alpha", 1.0)
     if alpha < 1.0 and "Alpha" in bsdf.inputs:
         bsdf.inputs["Alpha"].default_value = alpha
+    emission = spec.get("emission", 0.0)
+    if emission > 0.0 and "Emission Strength" in bsdf.inputs:
+        bsdf.inputs["Emission Color"].default_value = (r, g, b, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = emission
     mat.diffuse_color = (r, g, b, alpha)          # viewport solid colour
     mat.metallic = spec.get("metallic", 0.0)
     mat.roughness = spec.get("roughness", 0.5)
@@ -40,8 +46,51 @@ def get(name: str, texture_path: str | None = None) -> bpy.types.Material:
         tex.extension = "EXTEND"
         tex.image = bpy.data.images.load(texture_path, check_existing=True)
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    _detail(nt, bsdf, spec)
+    if "texture" in spec and not texture_path:
+        _tiled(nt, bsdf, name, spec)
+    else:
+        _detail(nt, bsdf, spec)
     return mat
+
+
+def _image(name: str, pixels: np.ndarray, data: bool) -> bpy.types.Image:
+    """Packed image from an (H, W, 3) array, so it is saved with the .blend and exported with glTF."""
+    img = bpy.data.images.get(name)
+    if img is not None:
+        return img
+    h, w = pixels.shape[:2]
+    img = bpy.data.images.new(name, w, h, alpha=True)
+    if data:
+        img.colorspace_settings.name = "Non-Color"
+    rgba = np.ones((h, w, 4), dtype=np.float32)
+    rgba[..., :3] = pixels
+    img.pixels.foreach_set(rgba.ravel())
+    img.pack()
+    return img
+
+
+def _tiled(nt, bsdf, name, spec):
+    """UV (metres) → true-scale repetition of the material's albedo and normal maps."""
+    maps = textures.generate(spec["texture"], spec["base_color"])
+    uv = nt.nodes.new("ShaderNodeUVMap")
+    uv.uv_map = "UVMap"
+    uv.location = (-1100, 0)
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.location = (-900, 0)
+    mapping.inputs["Scale"].default_value = (1.0 / maps.tile[0], 1.0 / maps.tile[1], 1.0)
+    nt.links.new(uv.outputs["UV"], mapping.inputs["Vector"])
+    for kind, pixels, y in (("albedo", maps.albedo, 200), ("normal", maps.normal, -250)):
+        node = nt.nodes.new("ShaderNodeTexImage")
+        node.location = (-650, y)
+        node.image = _image(f"{PREFIX}{name}_{kind}", pixels, data=kind == "normal")
+        nt.links.new(mapping.outputs["Vector"], node.inputs["Vector"])
+        if kind == "albedo":
+            nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
+        else:
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nm.location = (-300, y)
+            nt.links.new(node.outputs["Color"], nm.inputs["Color"])
+            nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
 
 
 def _coords(nt):

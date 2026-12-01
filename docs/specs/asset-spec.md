@@ -173,6 +173,19 @@ summary = "First version."
   mesh data (linked duplicates in Blender, mesh instancing in glTF).
 - `physics_material` comes from the shared catalogue in [game-readiness.md](game-readiness.md#physics-materials).
 
+### Composition (`uses`)
+
+An asset lists what it instantiates in `[[uses]]` (`id` + `version` range: `^1.2`, `~1.2.3` or a prefix such as
+`1.2`) and places each one from its recipe with
+[`Assembly.use`](recipe-api.md#composition).
+
+- The used asset's parts become a subtree named `<name>.<part>` (`ventana_01.proteccion`). Its root part hangs
+  from the part given as `parent` (default: this asset's root) with joint `fixed`; other joints are kept.
+- Used parts keep **their own** metadata (collision, physics material, mass, role). Do not declare them in the
+  parent's `[[parts]]`; the parent's triangle budget does include them.
+- The used asset's sockets are returned to the recipe, not exported; the parent declares only its own.
+- Nesting is limited to 4 levels. Changing a used asset changes the parent's golden hash, so bump the parent too.
+
 ### Presets
 
 `presets/<name>.toml` contains a subset of parameters plus metadata:
