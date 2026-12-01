@@ -1,0 +1,59 @@
+name: Asset proposal / Propuesta de asset
+description: Propose a new procedural asset before modelling it.
+title: "[asset] <asset_id>: <short description>"
+labels: ["asset: proposal", "needs: ip-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please read the [asset spec](../blob/main/docs/specs/asset-spec.md) and the
+        [IP policy](../blob/main/docs/policies/intellectual-property.md) first.
+        Puedes escribir en español o en inglés.
+  - type: input
+    id: asset_id
+    attributes:
+      label: Proposed asset ID (Spanish, snake_case)
+      placeholder: olla_tamales
+    validations: { required: true }
+  - type: input
+    id: names
+    attributes:
+      label: Names (es / en)
+      placeholder: Olla tamalera / Tamale steamer pot
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [comercio_ambulante, mobiliario, mobiliario_urbano, senalizacion, infraestructura, vivienda, arquitectura_comercial, vehiculos, decoracion]
+    validations: { required: true }
+  - type: textarea
+    id: regions
+    attributes:
+      label: Where is it found? Regional variants?
+    validations: { required: true }
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts (what must be a separate object, and why)
+      placeholder: "cuerpo (root), tapa (detachable, free), asas x2 (fixed)"
+    validations: { required: true }
+  - type: textarea
+    id: parameters
+    attributes:
+      label: Parameters you plan to expose
+  - type: textarea
+    id: references
+    attributes:
+      label: References (kind, citation, licence)
+      description: Measurements, standards, own photos… Do not upload copyrighted material.
+    validations: { required: true }
+  - type: checkboxes
+    id: ip
+    attributes:
+      label: IP self-check
+      options:
+        - label: It is not a specific brand's product, building or vehicle, and will contain no logos or trade dress.
+          required: true
+        - label: I will only commit material I own or that is CC0/CC-BY.
+          required: true

@@ -1,0 +1,14 @@
+# Code owners — enforced by branch protection from Phase 5 (see GOVERNANCE.md).
+# Later rules override earlier ones. Executable paths require maintainer review.
+
+*                   @MiguelDLM
+
+/core/              @MiguelDLM
+/blender/           @MiguelDLM
+/tools/             @MiguelDLM
+/tools/policy/      @MiguelDLM
+/schemas/           @MiguelDLM
+/.github/           @MiguelDLM
+/LICENSES/          @MiguelDLM
+/REUSE.toml         @MiguelDLM
+/fonts/             @MiguelDLM
