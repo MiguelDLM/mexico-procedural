@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cortina cerrada con candados", en = "Closed with padlocks" }
+regions = ["MX"]
+
+[params]
+apertura = 0.0

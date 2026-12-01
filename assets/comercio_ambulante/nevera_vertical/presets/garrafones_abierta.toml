@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Garrafones, dos puertas abiertas", en = "Water jugs, two doors open" }
+regions = ["MX"]
+
+[params]
+tipo = "garrafones"
+puertas = 2
+ancho = 1.10
+abierta = 0.6
+color = "azul"

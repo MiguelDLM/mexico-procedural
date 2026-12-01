@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tejabán de lámina con postes", en = "Sheet roof on posts" }
+regions = ["MX"]
+
+[params]
+tipo = "lamina"
+postes = true
+vuelo = 1.8

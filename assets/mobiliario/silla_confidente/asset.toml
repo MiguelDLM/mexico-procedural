@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "silla_confidente"
+category = "mobiliario"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["silla", "confidente", "tete a tete", "jardín", "plaza", "balaustres"]
+regions = ["MX"]
+
+[name]
+es = "Silla confidente"
+en = "Confidant chair (tête-à-tête)"
+
+[description]
+es = "Silla confidente de jardín y plaza: dos asientos opuestos unidos en S, cada uno con respaldo curvo de balaustres y pedestal torneado, en concreto colado, hierro forjado o madera."
+en = "Garden and plaza tête-à-tête seat: two opposite seats joined in an S, each with curved balustrade back and turned pedestal, in cast concrete, wrought iron or wood."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 7000
+lod1 = 1750
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "asientos"
+role = "body"
+collision = "box"
+physics_material = "concreto"
+mass = { kg = 60.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "respaldos"
+role = "body"
+collision = "none"
+physics_material = "concreto"
+mass = { kg = 30.0 }
+joint = "fixed"
+detachable = false
+parent = "asientos"
+
+[[parts]]
+name = "pedestales"
+role = "body"
+collision = "cylinder"
+physics_material = "concreto"
+mass = { kg = 70.0 }
+joint = "fixed"
+detachable = false
+parent = "asientos"
+
+[[sockets]]
+name = "SOCKET_a"
+purpose = "Seat A."
+
+[[sockets]]
+name = "SOCKET_b"
+purpose = "Seat B."
+
+[[references]]
+kind = "estimate"
+citation = "S-shaped double seat with curved balustrade backs and turned pedestals: thumbnails of two published Sketchfab models of the sillas confidentes (viewed only) and SketchUp 3D Warehouse results; sizes (0.44 m seat, 0.86 m back, about 1.2 × 0.7 m) estimated."
+used_for = ["forma", "altura"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

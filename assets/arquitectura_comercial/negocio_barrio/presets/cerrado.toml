@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Negocio cerrado", en = "Closed shop" }
+regions = ["MX"]
+
+[params]
+apertura_1 = 0.0
+extension = 0.0

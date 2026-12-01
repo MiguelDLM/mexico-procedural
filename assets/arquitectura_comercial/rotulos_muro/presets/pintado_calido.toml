@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Pintado a mano cálido", en = "Warm hand-painted" }
+regions = ["MX"]
+
+[params]
+estilo = "pintado"
+paleta = "calida"
+densidad = 0.7

@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "asador_carbon"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["asador", "pollo asado", "carbón", "parrilla"]
+regions = ["MX"]
+
+[name]
+es = "Asador de pollos al carbón"
+en = "Charcoal chicken grill"
+
+[description]
+es = "Asador de banqueta de lámina o tabique con parrilla, brasas, pollos abiertos y campana con chimenea opcional."
+en = "Steel or brick sidewalk charcoal grill with grate, coals, butterflied chickens and optional hood and chimney."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 14000
+lod1 = 3500
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 55.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "parrilla"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 8.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "carbon"
+role = "body"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 6.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "pollo"
+role = "body"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 10.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "campana"
+role = "body"
+repeat = "campana"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 15.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[sockets]]
+name = "SOCKET_parrilla"
+purpose = "Centre of the grate."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models asadero results (brick grill 3.7 × 2.0 × 3.8 m listed, steel grill): brick and steel constructions. Looked at as thumbnails and listed dimensions only. Files not committed."
+used_for = ["cuerpo_tipo"]
+
+[[references]]
+kind = "estimate"
+citation = "Grate height 0.88 m, depth 0.7 m, hood: estimated."
+used_for = ["todo"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

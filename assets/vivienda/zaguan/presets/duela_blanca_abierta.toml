@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Zaguán de duela blanco, entreabierto", en = "White slatted gate, half open" }
+regions = ["MX"]
+
+[params]
+ancho = 3.0
+alto = 2.40
+diseno = "duela"
+n_hojas = 2
+peatonal = 1
+color = "blanco"
+abierto = 0.45

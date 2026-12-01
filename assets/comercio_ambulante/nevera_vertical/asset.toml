@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "nevera_vertical"
+category = "comercio_ambulante"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["nevera", "refrescos", "garrafones", "refrigerador", "comercio", "banqueta"]
+regions = ["MX"]
+
+[name]
+es = "Nevera vertical comercial"
+en = "Vertical commercial freezer"
+
+[description]
+es = "Nevera vertical de comercio para garrafones de agua o refrescos, con una o dos puertas abatibles, caja de luz superior y producto en repisas de alambre."
+en = "Tall commercial display freezer for water jugs or soft drinks, with one or two hinged doors, header light box and wire shelves with stock."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 45000
+lod1 = 11250
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 95.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "rejilla"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "estantes"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 6.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "producto"
+role = "body"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 60.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "caja_luz"
+repeat = "letrero"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 4.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "anuncio"
+repeat = "letrero"
+role = "sign"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "caja_luz"
+
+[[parts]]
+name = "puerta"
+role = "door"
+repeat = "puertas"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 9.0 }
+joint = "hinge"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "vidrio"
+role = "glass"
+repeat = "puertas"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "puerta"
+
+[[parts]]
+name = "manija"
+role = "handle"
+repeat = "puertas"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 0.3 }
+joint = "fixed"
+detachable = false
+parent = "puerta"
+
+[[sockets]]
+name = "SOCKET_frente"
+purpose = "Standing point of a customer in front of the doors."
+
+[[sockets]]
+name = "SOCKET_letrero"
+purpose = "Top of the cabinet, where a sign or banner can be attached."
+
+[[references]]
+kind = "estimate"
+citation = "Vertical ice and drink merchandisers seen outside neighbourhood shops: roughly 0.75 × 0.80 × 2.0 m, one or two doors, header light box and ventilation grille. Dimensions estimated; no manufacturer data sheet used."
+used_for = ["ancho", "fondo", "alto"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Bagged ice moved to maquina_hielo; garrafones use the measured jug profile and translucent plastic."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

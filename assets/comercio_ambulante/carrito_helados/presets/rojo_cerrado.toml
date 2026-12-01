@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rojo cerrado", en = "Red, closed" }
+regions = ["MX"]
+
+[params]
+color = "rojo"

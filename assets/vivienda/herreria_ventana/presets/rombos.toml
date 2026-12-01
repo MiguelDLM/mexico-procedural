@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Protección de rombos", en = "Diamond grille" }
+regions = ["MX"]
+
+[params]
+ancho = 1.20
+alto = 1.00
+patron = "rombos"
+color = "cafe"

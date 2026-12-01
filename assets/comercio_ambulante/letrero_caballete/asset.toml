@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "letrero_caballete"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["letrero", "caballete", "publicidad", "banqueta", "plegable"]
+regions = ["MX"]
+
+[name]
+es = "Letrero de caballete"
+en = "A-frame sidewalk sign"
+
+[description]
+es = "Letrero plegable en forma de A para banqueta: dos hojas articuladas, plegado o abierto, con franjas publicitarias en blanco, pizarrón o lámina rotulada."
+en = "Folding A-frame sidewalk sign: two hinged panels, folded or open, with blank advertising bands, a chalkboard or a painted sheet."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 1500
+lod1 = 400
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "bisagra"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 0.4 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "marco"
+role = "body"
+repeat = 2
+collision = "box"
+physics_material = "acero"
+mass = { kg = 1.6 }
+joint = "hinge"
+detachable = false
+parent = "bisagra"
+
+[[parts]]
+name = "cara"
+role = "sign"
+repeat = 2
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "marco"
+
+[[parts]]
+name = "franja"
+role = "sign"
+repeat = 2
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "marco"
+
+[[sockets]]
+name = "SOCKET_frente"
+purpose = "Standing point in front of the sign."
+
+[[references]]
+kind = "estimate"
+citation = "Folding sidewalk A-frame signs 0.6 × 0.95 m, panels tilted about 17° each: estimated from common shop sidewalks."
+used_for = ["ancho", "alto"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

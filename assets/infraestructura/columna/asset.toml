@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "columna"
+category = "infraestructura"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["columna", "orden", "toscano", "dórico", "jónico", "salomónica", "estípite", "arquitectura"]
+regions = ["MX"]
+
+[name]
+es = "Columna (órdenes toscano, dórico, jónico, salomónico y estípite)"
+en = "Column (Tuscan, Doric, Ionic, Solomonic and estipite)"
+
+[description]
+es = "Columna con plinto, base moldurada, fuste con éntasis, acanaladuras o torsión helicoidal y capitel con ábaco; incluye el estípite barroco novohispano."
+en = "Column with plinth, moulded base, shaft with entasis, flutes or helical twist and a capital with abacus; includes the New-Spain baroque estipite."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 12000
+lod1 = 3000
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "base"
+role = "body"
+collision = "cylinder"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "fuste"
+role = "body"
+collision = "cylinder"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "base"
+
+[[parts]]
+name = "capitel"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "base"
+
+[[sockets]]
+name = "SOCKET_cima"
+purpose = "Top of the column, where the entablature rests."
+
+[[references]]
+kind = "estimate"
+citation = "Classical module proportions (shaft of 7, 8 and 9 diameters for tuscan, doric and ionic) and the usual mouldings of base and capital; Solomonic twist (five turns, three lobes) and estípite stacking checked against thumbnails of published Sketchfab models of a tuscan order column, a Solomonic column and baroque facades of Mexican churches (viewed only). Exact dimensions of the estípite estimated."
+used_for = ["proporciones", "torsión", "estípite"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Optional fixed shaft diameter so columns can match the thickness of the wall or arch they carry."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

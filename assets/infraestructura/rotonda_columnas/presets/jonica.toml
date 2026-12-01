@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rotonda jónica", en = "Ionic rotunda" }
+regions = ["MX"]
+
+[params]
+columnas = 12
+radio = 4.2
+alto_columna = 3.4
+orden = "jonico"

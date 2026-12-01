@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cortina a media altura", en = "Half drawn" }
+regions = ["MX"]
+
+[params]
+apertura = 0.5
+color = "verde"

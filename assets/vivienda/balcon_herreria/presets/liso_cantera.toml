@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Liso sobre cantera", en = "Plain on stone" }
+regions = ["MX"]
+
+[params]
+estilo = "liso"
+piso = "cantera"
+color = "cafe"

@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "ventana_atencion"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["ventana", "reja", "ventanilla", "local", "informal", "herrería"]
+regions = ["MX"]
+
+[name]
+es = "Ventana de atención con reja"
+en = "Serving window with grille"
+
+[description]
+es = "Ventana por la que atienden los locales informales: marco en el muro, reja soldada con ventanilla de servicio y tapa de lámina que se abate como mostrador, vidrio corredizo opcional y repisa exterior."
+en = "Window used by informal shops to serve customers: wall frame, welded grille with serving hatch and a sheet flap that folds out as a counter, optional sliding glass and an outside ledge."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 12000
+lod1 = 3000
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "marco"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 14.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "reja"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 12.0 }
+joint = "fixed"
+detachable = false
+parent = "marco"
+
+[[parts]]
+name = "tapa"
+role = "door"
+repeat = "ventanilla"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 2.5 }
+joint = "hinge"
+detachable = false
+parent = "reja"
+
+[[parts]]
+name = "hoja_fija"
+role = "body"
+repeat = "vidrio"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 3.0 }
+joint = "fixed"
+detachable = false
+parent = "marco"
+
+[[parts]]
+name = "vidrio_fijo"
+role = "glass"
+repeat = "vidrio"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "hoja_fija"
+
+[[parts]]
+name = "hoja"
+role = "door"
+repeat = "vidrio"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 3.0 }
+joint = "slider"
+detachable = false
+parent = "marco"
+
+[[parts]]
+name = "vidrio"
+role = "glass"
+repeat = "vidrio"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "hoja"
+
+[[parts]]
+name = "repisa"
+role = "body"
+repeat = "repisa"
+collision = "none"
+physics_material = "concreto"
+mass = { kg = 20.0 }
+joint = "fixed"
+detachable = false
+parent = "marco"
+
+[[sockets]]
+name = "SOCKET_cliente"
+purpose = "Standing point of the customer outside."
+
+[[sockets]]
+name = "SOCKET_servicio"
+purpose = "Standing point of the seller inside."
+
+[[references]]
+kind = "estimate"
+citation = "Barred serving windows with hatch seen on informal shops: 1.1 × 1.0 m opening, 16 mm bars every 12 cm, hatch about 0.5 × 0.4 m. Estimated."
+used_for = ["ancho", "alto", "reja"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

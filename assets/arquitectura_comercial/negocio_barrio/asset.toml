@@ -1,0 +1,125 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "negocio_barrio"
+category = "arquitectura_comercial"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["rosticería", "pollo asado", "carnicería", "carnitas", "abarrotes", "tienda", "miscelánea"]
+regions = ["MX"]
+
+[name]
+es = "Negocio de barrio"
+en = "Neighbourhood business"
+
+[description]
+es = "Rosticería, carnicería con cazo de carnitas o tienda de abarrotes montada en un local con cortina y techado."
+en = "Rotisserie, butcher with carnitas cauldron or grocery set up in a shop module with shutter and shade."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 150000
+lod1 = 37500
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "nevera_vertical"
+version = "^0.2"
+
+[[uses]]
+id = "maquina_hielo"
+version = "^0.1"
+
+[[uses]]
+id = "rack_garrafones"
+version = "^0.2"
+
+[[uses]]
+id = "letrero_caballete"
+version = "^0.1"
+
+[[uses]]
+id = "anuncio_lona"
+version = "^0.1"
+
+[[uses]]
+id = "rotulos_muro"
+version = "^0.1"
+
+[[uses]]
+id = "local_comercial"
+version = "^0.1"
+
+[[uses]]
+id = "rosticero"
+version = "^0.1"
+
+[[uses]]
+id = "asador_carbon"
+version = "^0.1"
+
+[[uses]]
+id = "cazo_carnitas"
+version = "^0.1"
+
+[[uses]]
+id = "tronco_carnicero"
+version = "^0.1"
+
+[[uses]]
+id = "vitrina_carnicera"
+version = "^0.1"
+
+[[parts]]
+name = "mobiliario"
+role = "body"
+collision = "mesh"
+physics_material = "acero"
+mass = { kg = 60.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cubiertas"
+role = "body"
+collision = "none"
+physics_material = "madera"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "mobiliario"
+
+[[parts]]
+name = "productos"
+role = "body"
+repeat = 3
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 5.0 }
+joint = "fixed"
+detachable = false
+parent = "mobiliario"
+
+[[sockets]]
+name = "SOCKET_cliente"
+purpose = "Standing point for a customer on the sidewalk."
+
+[[references]]
+kind = "estimate"
+citation = "Layout of counters, shelves, hanging rail, goods and sidewalk equipment: estimated from common neighbourhood businesses."
+used_for = ["todo"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Optional outside freezer (ice, jugs, drinks), A-frame sign, canvas sign (flag or rooftop) and side-wall advertising; no-shade variants."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

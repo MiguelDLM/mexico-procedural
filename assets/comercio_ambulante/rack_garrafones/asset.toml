@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "rack_garrafones"
+category = "comercio_ambulante"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["garrafón", "rack", "agua", "estante", "purificadora"]
+regions = ["MX"]
+
+[name]
+es = "Rack de garrafones"
+en = "Water jug rack"
+
+[description]
+es = "Estante para garrafones de 20 L acostados con la boca al frente: tubular de acero naranja ligeramente inclinado o módulos de plástico apilables; de 1 a 4 columnas, hasta 5 niveles, con nivel de llenado y color de tapa."
+en = "Rack for 20 L water jugs lying with the neck forward: orange steel-tube cradles tilted slightly, or stackable plastic modules; 1–4 columns, up to 5 levels, with fill level and cap colour."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 30000
+lod1 = 7500
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 25.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "garrafones"
+role = "body"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 20.0 }
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "tapas"
+role = "body"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 0.5 }
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_frente"
+purpose = "Standing point of a customer in front of the rack."
+
+[[references]]
+kind = "photo"
+citation = "Rack Plastico para Garrafones by jocarlos on Sketchfab (CC BY 4.0), measured only: rack 0.71 m wide, 0.39 m deep, 1.68 m tall for five levels of two jugs; octagonal front openings about 0.29 m; Exhibidor Garrafones (UNAM, thumbnail only) for the layout. Nothing copied."
+used_for = ["modular", "paso", "columnas"]
+
+[[references]]
+kind = "photo"
+citation = "Customer photo of orange steel-tube racks with jugs lying neck-out, tilted slightly forwards: tubular type is estimated from it."
+used_for = ["tubular"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Modular plastic rack rebuilt from a measured model (0.71 × 0.39 × 1.68 m, octagonal openings, 0.336 m level pitch); jug size 0.25 × 0.433 m."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

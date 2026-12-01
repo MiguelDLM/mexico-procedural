@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Castillo habilitado con cimbra, listo para colar", en = "Tied cage with formwork, ready to pour" }
+regions = ["MX"]
+
+[params]
+elemento = "castillo"
+seccion = "15x20"
+longitud = 2.40
+varilla = "4"
+n_varillas = 6
+sep_estribos = 0.15
+espera = 0.60
+remate = "recto"
+concreto = 0
+cimbra = 1

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Pilares y arcos rebajados", en = "Piers and segmental arches" }
+regions = ["MX"]
+
+[params]
+soporte = "pilar"
+arco = "rebajado"
+acabado = "aplanado_rojo"

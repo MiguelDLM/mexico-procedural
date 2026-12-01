@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "castillo_armado"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["castillo", "cadena", "dala", "varilla", "estribos", "concreto armado", "obra negra", "autoconstrucción", "varillas de espera"]
+regions = ["MX"]
+period = { from = 1950 }
+
+[name]
+es = "Castillo / cadena de concreto armado"
+en = "Reinforced-concrete tie column / bond beam"
+
+[description]
+es = "Castillo o cadena de mampostería confinada: varilla corrugada con corrugaciones transversales y longitudinales, estribos de alambrón con ganchos a 135° o armadura electrosoldada, colado opcional, cimbra de duela con yugos y varillas de espera rectas, dobladas o abiertas, con botellas de PET en las puntas."
+en = "Confined-masonry tie column or bond beam: corrugated bars with transverse and longitudinal ribs, hooked plain-wire ties or a prefabricated welded cage, optional concrete, plank formwork with yokes, and straight, bent or splayed starter bars capped with PET bottles."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 20000
+lod1 = 4000
+lod2 = 600
+texel_density = 512
+
+[[parts]]
+name = "armado"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "estribos"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "armado"
+
+[[parts]]
+name = "concreto"
+role = "body"
+repeat = "concreto"
+collision = "box"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "armado"
+
+[[parts]]
+name = "cimbra"
+role = "body"
+repeat = "cimbra"
+collision = "box"
+physics_material = "madera"
+mass = "derived"
+joint = "fixed"
+detachable = true
+parent = "armado"
+
+[[parts]]
+name = "botellas"
+role = "decoration"
+repeat = "botellas"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 0.1 }
+joint = "fixed"
+detachable = true
+parent = "armado"
+
+[[sockets]]
+name = "SOCKET_remate"
+purpose = "Centre of the top of the cast (castillo) or of its far end (cadena): where the next element starts."
+
+[[references]]
+kind = "standard"
+citation = "NMX-B-506-CANACERO (varilla corrugada de acero para refuerzo de concreto): diámetros nominales #3 = 9.5 mm, #4 = 12.7 mm, #5 = 15.9 mm; corrugaciones transversales con separación media máxima de 0.7 d y dos costillas longitudinales."
+used_for = ["varilla", "corrugado"]
+
+[[references]]
+kind = "standard"
+citation = "Normas Técnicas Complementarias para Diseño y Construcción de Estructuras de Mampostería (Gobierno de la CDMX, 2020), sec. 5.1: castillos y dalas con dimensión mínima igual al espesor del muro (≥ 10 cm), al menos 3–4 barras longitudinales, estribos cerrados con separación ≤ 1.5 t y ≤ 20 cm, ganchos a 135°."
+used_for = ["seccion", "n_varillas", "sep_estribos", "armado"]
+
+[[references]]
+kind = "estimate"
+citation = "Prefabricated welded castillo cages (sections 12×12 to 15×20 cm, light bars Ø ≈ 7–8 mm, closed welded ties without hooks every ≈ 25 cm), cover 2 cm, formwork of 3/4\" planks with 2×2\" yokes every ≈ 60 cm, 0.5–1.0 m starter bars and PET bottles on bar tips: estimated from common Mexican self-build practice; to be replaced with a catalogue sheet and site measurements."
+used_for = ["armado", "cimbra", "espera", "botellas"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version: castillo and cadena with corrugated bars, hooked or welded ties, concrete, formwork and starter bars."

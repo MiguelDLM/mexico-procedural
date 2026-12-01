@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "zaguan"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["zaguán", "portón", "herrería", "puerta", "cochera", "lámina", "multipanel", "roleos", "lanzas", "corrediza"]
+regions = ["MX"]
+period = { from = 1960 }
+
+[name]
+es = "Zaguán / portón de herrería"
+en = "Steel driveway gate (zaguán)"
+
+[description]
+es = "Portón mexicano de herrería entre dos postes de PTR: hojas con marco de PTR y relleno de lámina lisa con refuerzos, lámina multipanel troquelada, barrotes con lanzas, lámina abajo con roleos arriba o duela horizontal; abatible de una o dos hojas o corredizo sobre riel con rodajas, puerta peatonal integrada, copete en arco, bisagras, chapa y pasador."
+en = "Mexican steel driveway gate between two rectangular-tube posts: leaves with tube frames and plain stiffened sheet, embossed multi-panel sheet, spear-tipped bars, sheet-plus-scrolls or horizontal-slat infill; one- or two-leaf swing or sliding on a ground rail with wheels, built-in pedestrian door, arched top, hinges, lock and drop bolt."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 20000
+lod1 = 5000
+lod2 = 600
+texel_density = 512
+
+[[parts]]
+name = "postes"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "hoja"
+role = "door"
+repeat = "n_hojas"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 70.0 }
+joint = "hinge"
+detachable = false
+parent = "postes"
+
+[[parts]]
+name = "puerta_peatonal"
+role = "door"
+repeat = "peatonal"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 25.0 }
+joint = "hinge"
+detachable = false
+parent = "hoja"
+
+[[sockets]]
+name = "SOCKET_paso"
+purpose = "Street-side ground point in front of the gate centre (approach / spawn point)."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models e5065c1b-5596-4dce-ba11-d87a52eaee0a (zaguán 5.0 × 2.7 m, horizontal slats), dfcd535a-3a6c-4a82-a2a0-87405832bba2 (portón de herrería 5.0 × 2.0 m, two leaves), be82aa57-a90d-443b-b351-b9d895899ac3 (arched gate with scrolls) and 1cf438c5-c1f5-4ed7-a6d7-48d2ddf0c631 (folding zaguán 3.7 × 3.0 m): sizes, leaf split and infill types only. Files not committed."
+used_for = ["ancho", "alto", "diseno", "n_hojas", "arco"]
+
+[[references]]
+kind = "catalogue"
+citation = "Mexican steel-profile catalogues: PTR (rectangular tube) 2\" × 1\" and 4\" × 4\", 1/2\" square bar, 1/2\" × 1/8\" flat bar for scrolls, cal. 18–20 sheet; ready-made spear tips and scroll pieces sold by herrería suppliers."
+used_for = ["perfiles", "diseno"]
+
+[[references]]
+kind = "estimate"
+citation = "Clear widths 2.4–3.5 m for one car, heights 2.1–2.5 m, 3 cm ground clearance, pedestrian door ≈ 0.9 × 2.0 m cut into one leaf, barrel hinges at 12/50/88 % of leaf height, drop bolt on the passive leaf: estimated from common Mexican residential practice."
+used_for = ["ancho", "alto", "peatonal", "herrajes"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version: five infill designs, swing or sliding, pedestrian door, arched top."

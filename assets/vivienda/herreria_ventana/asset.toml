@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "herreria_ventana"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["herrería", "protección", "ventana", "reja", "roleos", "medio sol", "colonial", "aluminio"]
+regions = ["MX"]
+period = { from = 1960 }
+
+[name]
+es = "Protección de herrería para ventana"
+en = "Window security grille (herrería)"
+
+[description]
+es = "Protección de herrería mexicana para ventana: barrotes de cuadrado de 1/2\", cuadrícula, rombos, barrotes con roleos de solera, medio sol o colonial con anillos; marco de solera con uñas de anclaje, salida tipo jaula opcional y ventana corrediza de aluminio con vidrio."
+en = "Mexican window security grille: 1/2\" square bars, grid, diamonds, bars with flat-bar scrolls, half-sun or colonial bars with collars; flat-bar frame with wall anchors, optional box-out and a sliding aluminium window with glass."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 16000
+lod1 = 3000
+lod2 = 300
+texel_density = 512
+
+[[parts]]
+name = "proteccion"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "ventana"
+role = "body"
+repeat = "ventana"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 6.0 }
+joint = "fixed"
+detachable = false
+parent = "proteccion"
+
+[[parts]]
+name = "vidrio"
+role = "glass"
+repeat = "ventana"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "ventana"
+
+[[sockets]]
+name = "SOCKET_vano"
+purpose = "Bottom centre of the window opening (sill) on the wall face; place the asset here."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models 263c6795-aafa-441e-a58d-1521947e24bb (ventana con herrería 1.40 × 0.80 m, scroll pattern) and other 'herrería ventana' results: pattern families and bar spacing only. Files not committed."
+used_for = ["patron", "separacion"]
+
+[[references]]
+kind = "catalogue"
+citation = "Mexican steel-profile catalogues: 1/2\" square bar, 1\" × 3/16\" flat bar, 1/2\" × 1/8\" flat bar for scrolls; 2\" series sliding aluminium window profiles."
+used_for = ["perfiles", "ventana"]
+
+[[references]]
+kind = "estimate"
+citation = "Bar spacing 10–15 cm (security), grille set ≈ 3 cm in front of the window frame, anchors at 20/80 % of the height, box-out depths up to 25 cm for plant ledges: estimated from common Mexican residential practice."
+used_for = ["separacion", "salida"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version: six grille patterns, box-out and sliding aluminium window."

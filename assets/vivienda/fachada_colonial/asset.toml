@@ -1,0 +1,110 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "fachada_colonial"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["colonial", "pueblo mágico", "fachada", "balcón", "portón", "cornisa"]
+regions = ["MX"]
+
+[name]
+es = "Fachada colonial de pueblo mágico"
+en = "Colonial town facade"
+
+[description]
+es = "Fachada de dos niveles de pueblo mágico: portón de madera y ventanas con reja en planta baja, balcones de herrería con puertas altas arriba, marcos blancos y cornisa; de 2 a 6 ejes."
+en = "Two-storey colonial town facade: wooden carriage door and barred windows below, wrought-iron balconies with tall doors above, white frames and cornice; 2–6 bays."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 140000
+lod1 = 35000
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "balcon_herreria"
+version = "^0.1"
+
+[[uses]]
+id = "entablamento"
+version = "^0.1"
+
+[[parts]]
+name = "muros"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "marcos"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "zocalo"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "porton"
+role = "door"
+repeat = 2
+collision = "box"
+physics_material = "madera"
+mass = { kg = 60.0 }
+joint = "hinge"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "rejas"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 30.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "postigos"
+role = "body"
+collision = "none"
+physics_material = "madera"
+mass = { kg = 60.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[sockets]]
+name = "SOCKET_calle"
+purpose = "Sidewalk point in front of the door."
+
+[[references]]
+kind = "estimate"
+citation = "Composition (red walls, white frames, three bays, wrought-iron balconies, carriage door, cornice) from the thumbnail of a published pueblo mágico house model (not downloadable, viewed only); sizes estimated: 3.6 m storeys, 2.8 m bays, 1.6 × 2.9 m door."
+used_for = ["ejes", "pisos", "puerta"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rotonda de 17 columnas", en = "17-column rotunda" }
+regions = ["MX"]
+
+[params]
+columnas = 17
+radio = 5.6
+alto_columna = 3.8

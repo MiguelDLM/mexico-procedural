@@ -1,0 +1,188 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "tienda_departamental"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["tienda", "departamental", "banco", "cajero", "cadena", "fachada"]
+regions = ["MX"]
+
+[name]
+es = "Tienda departamental con módulo bancario (sin marca)"
+en = "Department store with bank module (brand-free)"
+
+[description]
+es = "Tienda ancha y baja de cadena de electrodomésticos y crédito con módulo bancario a un costado: dos entradas con puertas dobles de cristal, dos franjas de anuncio en blanco en dos colores, escaparates, cajero automático, marquesina y pilón; sin marcas."
+en = "Wide low store of an electronics and credit chain with a bank module on the side: two double glass entrances, two blank sign bands in two colours, displays, ATM niche, canopy and pylon; no brands."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 120000
+lod1 = 30000
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "anuncio_lona"
+version = "^0.1"
+
+[[parts]]
+name = "muros"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "losas"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "campo_tienda"
+role = "body"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 60.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "campo_banco"
+role = "body"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 30.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "anuncio_tienda"
+role = "sign"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 60.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "anuncio_banco"
+role = "sign"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 30.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "marcos_anuncio"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 20.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "vidrios"
+role = "glass"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "marcos"
+role = "body"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 80.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "puerta"
+role = "door"
+repeat = 4
+collision = "box"
+physics_material = "aluminio"
+mass = { kg = 25.0 }
+joint = "hinge"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "cajero"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 300.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "marquesina"
+role = "body"
+collision = "none"
+physics_material = "concreto"
+mass = { kg = 500.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[brand_slots]]
+name = "anuncio_tienda"
+width_m = 14.0
+height_m = 1.5
+purpose = "Sign band of the store (blank default)."
+
+[[brand_slots]]
+name = "anuncio_banco"
+width_m = 5.0
+height_m = 1.2
+purpose = "Sign band of the bank annex (blank default)."
+
+[[brand_slots]]
+name = "pilon_cara"
+width_m = 1.6
+height_m = 2.2
+purpose = "Pylon sign face (blank default)."
+
+[[sockets]]
+name = "SOCKET_interior"
+purpose = "Centre of the sales floor."
+
+[[sockets]]
+name = "SOCKET_banqueta"
+purpose = "Sidewalk centre in front."
+
+[[references]]
+kind = "estimate"
+citation = "Massing and two-module layout (wide store plus a bank annex with ATM, sign bands, pylon) from the thumbnail and bounds of a published model of a department store and bank (CC BY; model units about 24 m front). Brands, logos and exact colours of the real companies are not reproduced; heights estimated."
+used_for = ["ancho", "fondo", "modulos"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Una columna, garrafones claros", en = "Single column, clear jugs" }
+regions = ["MX"]
+
+[params]
+columnas = 1
+niveles = 5
+plastico = "claro"
+tapa = "blanco"

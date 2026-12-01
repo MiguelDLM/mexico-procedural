@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Vidrio corredizo", en = "Sliding glass" }
+regions = ["MX"]
+
+[params]
+ventanilla = false
+vidrio = true
+abierta = 0.6
+reja = "cuadricula"
+color = "blanco"

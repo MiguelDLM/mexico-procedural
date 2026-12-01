@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "proteccion_barda"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["barda", "protección", "vidrios rotos", "picos", "lanzas", "concertina", "alambre de púas", "seguridad"]
+regions = ["MX"]
+
+[name]
+es = "Sistema de protección de barda"
+en = "Boundary-wall crest protection"
+
+[description]
+es = "Última capa para coronar cualquier muro mexicano: vidrios de botella rotos en mortero (verde, ámbar y claro), picos de solera, lanzas de herrería, concertina o alambre de púas, con longitud y ancho de corona ajustables."
+en = "Top layer for any Mexican wall: broken bottle glass set in mortar (green, amber and clear), flat-bar spikes, steel spear tips, concertina coil or barbed wire, with adjustable length and crest width."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 40000
+lod1 = 6000
+lod2 = 400
+texel_density = 256
+
+[[parts]]
+name = "base"
+role = "body"
+collision = "box"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "elementos"
+role = "decoration"
+repeat = "tonos"
+collision = "none"
+physics_material = "vidrio"
+mass = { kg = 2.0 }
+joint = "fixed"
+detachable = false
+parent = "base"
+
+[[sockets]]
+name = "SOCKET_cima"
+purpose = "Highest level of the protection above the centre of the wall crest."
+
+[[references]]
+kind = "estimate"
+citation = "Common Mexican wall-crest protections: bottle shards 4–12 cm set in a mortar bead, flat-bar spikes ≈ 12 cm, spear railings ≈ 40 cm, concertina coil Ø ≈ 45 cm and three barbed-wire strands on angle posts every ≈ 1.5 m. Dimensions estimated; to be replaced with catalogue sheets and field measurements."
+used_for = ["tipo", "corona", "densidad", "tonos"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version: glass, spikes, spears, concertina and barbed wire."

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tubular, 2 columnas × 4", en = "Steel, 2 × 4" }
+regions = ["MX"]
+
+[params]

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Asador de tabique con campana", en = "Brick grill with hood" }
+regions = ["MX"]
+
+[params]
+cuerpo_tipo = "tabique"
+campana = 1
+ancho = 1.8

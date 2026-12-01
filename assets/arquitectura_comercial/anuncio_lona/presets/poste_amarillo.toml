@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "En poste, doble cara", en = "Pole sign, double sided" }
+regions = ["MX"]
+
+[params]
+montaje = "poste"
+color = "amarilla"
+ancho = 1.80
+alto = 1.20
+doble_cara = true

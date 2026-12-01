@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Toldo enrollable a la mitad", en = "Awning half out" }
+regions = ["MX"]
+
+[params]
+extension = 0.5
+color = "verde"

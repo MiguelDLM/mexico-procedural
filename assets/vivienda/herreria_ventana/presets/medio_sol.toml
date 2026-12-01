@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Protección de medio sol", en = "Half-sun grille" }
+regions = ["MX"]
+
+[params]
+ancho = 1.50
+alto = 1.20
+patron = "medio_sol"
+color = "blanco"
+ventana = 1

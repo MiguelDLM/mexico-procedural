@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Lámina azul", en = "Blue painted sheet" }
+regions = ["MX"]
+
+[params]
+estilo = "lamina"
+color = "azul"
+color_franja = "blanco"

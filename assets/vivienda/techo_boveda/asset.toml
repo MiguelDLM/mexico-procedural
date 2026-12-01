@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "techo_boveda"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["techo", "losa", "bóveda", "bóveda de cuña", "ladrillo", "viga", "ipr", "vigueta", "bovedilla", "terrado", "occidente", "jalisco"]
+regions = ["MX"]
+period = { from = 1900 }
+
+[name]
+es = "Techo de vigas y bóveda"
+en = "Beam-and-vault roof slab"
+
+[description]
+es = "Sistemas de techo mexicanos: bóveda de cuña de ladrillo en arco rebajado entre vigas de acero IPR o de concreto (occidente: Jalisco, Colima, Michoacán), vigueta de alma abierta con bovedilla de poliestireno o concreto y malla electrosoldada, y terrado de vigas de madera con tablas, tierra y enladrillado. Puede mostrarse en obra (sin relleno) o terminado."
+en = "Mexican roof systems: brick segmental vault between steel wide-flange or precast concrete beams (western Mexico: Jalisco, Colima, Michoacán), open-web precast joists with polystyrene or concrete infill blocks and welded mesh, and timber-beam earth roofs with planks, earth fill and brick tiles. Shown under construction (no fill) or finished."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 40000
+lod1 = 10000
+lod2 = 800
+texel_density = 256
+
+[[parts]]
+name = "vigas"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "boveda"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "vigas"
+
+[[parts]]
+name = "juntas"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "vigas"
+
+[[parts]]
+name = "relleno"
+role = "body"
+repeat = "relleno"
+collision = "box"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "vigas"
+
+[[sockets]]
+name = "SOCKET_azotea"
+purpose = "Centre of the finished roof surface (top of the topping, earth or brick tiles): place parapets, tanks, etc."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models 27f5050f-e3b8-4474-9112-55413cbdb32c (vigueta + bóveda de ladrillo, 1.07 m bay) and 6d4a672e-1b1b-4609-844c-be91e37e9b1e (vigueta y bovedilla, 0.13 m deep, 0.72 m module): proportions of the arched brick bay between I-beams and of the joist/block module. Files not committed."
+used_for = ["sistema", "sep_vigas", "flecha"]
+
+[[references]]
+kind = "catalogue"
+citation = "Mexican precast joist-and-block slab data sheets: joists at 70 cm centres, concrete heel ≈ 12 × 5 cm with welded truss, EPS blocks 1.22 m long and concrete blocks ≈ 25 cm long, 15–20 cm block depth, 4–5 cm topping with 6×6-10/10 welded mesh."
+used_for = ["vigueta_bovedilla", "bovedilla", "relleno"]
+
+[[references]]
+kind = "catalogue"
+citation = "Steel wide-flange (IPR) section tables: W4×13 (d 106, bf 103, tf 8.8, tw 7.1 mm), W6×9 (152, 102, 7.1, 5.8 mm), W8×15 (203, 133, 8.4, 5.8 mm); depth chosen as span/24 (estimate)."
+used_for = ["viga"]
+
+[[references]]
+kind = "estimate"
+citation = "Bóveda de cuña / bóveda tapatía practice in western Mexico: brick laid flat (≈ 5.5 × 12 × 24 cm) in a shallow segmental arch springing from the bottom flange, beams ≈ 0.8–1.2 m apart, rise ≈ 1/10–1/12 of the bay, levelled with fill and a 5 cm topping; terrado with 10 × 20 cm timber beams at ≤ 0.9 m, planks, ≈ 15 cm earth and 25 cm brick tiles. Estimated from building-practice descriptions; to be replaced with field measurements."
+used_for = ["boveda_cuna", "terrado", "voladizo", "intrados"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version: bóveda de cuña, vigueta y bovedilla and terrado, under construction or finished."

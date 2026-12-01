@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Lanzas de herrería", en = "Steel spears" }
+regions = ["MX"]
+
+[params]
+tipo = "lanzas"
+longitud = 1.5

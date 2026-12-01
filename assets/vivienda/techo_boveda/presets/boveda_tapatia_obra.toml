@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Bóveda de cuña en obra (Guadalajara)", en = "Brick vault roof under construction (Guadalajara)" }
+regions = ["MX-JAL", "MX-COL", "MX-MIC"]
+
+[params]
+sistema = "boveda_cuna"
+ancho = 4.0
+largo = 3.5
+sep_vigas = 1.00
+viga = "acero_ipr"
+flecha = 0.09
+intrados = "aparente"
+relleno = 0

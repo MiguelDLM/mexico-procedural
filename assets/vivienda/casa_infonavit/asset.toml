@@ -3,7 +3,7 @@
 schema = 1
 id = "casa_infonavit"
 category = "vivienda"
-version = "0.1.0"
+version = "0.3.0"
 status = "draft"
 recipe = "recipe.py"
 tags = ["casa", "infonavit", "vivienda", "autoconstrucción", "herrería", "zaguán", "tinaco", "varillas", "medidor"]
@@ -23,10 +23,30 @@ name = "México Procedural contributors"
 roles = ["recipe", "references"]
 
 [budget]
-lod0 = 15000
+lod0 = 60000
 lod1 = 5000
 lod2 = 1200
 texel_density = 256
+
+[[uses]]
+id = "zaguan"
+version = "^0.1"
+
+[[uses]]
+id = "herreria_ventana"
+version = "^0.1"
+
+[[uses]]
+id = "tinaco"
+version = "^0.2"
+
+[[uses]]
+id = "proteccion_barda"
+version = "^0.1"
+
+[[uses]]
+id = "castillo_armado"
+version = "^0.1"
 
 [[parts]]
 name = "estructura"
@@ -36,6 +56,16 @@ physics_material = "mamposteria"
 mass = "derived"
 joint = "root"
 detachable = false
+
+[[parts]]
+name = "losas"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
 
 [[parts]]
 name = "herreria"
@@ -54,28 +84,6 @@ collision = "box"
 physics_material = "acero"
 mass = { kg = 28.0 }
 joint = "hinge"
-detachable = false
-parent = "estructura"
-
-[[parts]]
-name = "zaguan"
-role = "door"
-repeat = "n_zaguan"
-collision = "box"
-physics_material = "acero"
-mass = { kg = 85.0 }
-joint = "hinge"
-detachable = false
-parent = "estructura"
-
-[[parts]]
-name = "tinaco"
-role = "body"
-repeat = "n_tinaco"
-collision = "cylinder"
-physics_material = "plastico_pp"
-mass = { kg = 32.0 }
-joint = "fixed"
 detachable = false
 parent = "estructura"
 
@@ -106,6 +114,16 @@ used_for = ["frente", "fondo", "altura_nivel", "tinaco"]
 kind = "estimate"
 citation = "Progressive self-build elements (exposed 1/2\" rebar 'varillas' 0.65 m above roof columns, stepped incomplete concrete-block parapet wall, window herreria bars, steel zaguan gate, CFE/water meter boxes) estimated from typical Mexican residential streets."
 used_for = ["varillas", "barda", "herreria", "zaguan", "medidores"]
+
+[[changelog]]
+version = "0.3.0"
+date = "2026-12-01"
+summary = "Composed through [[uses]]: gate, window grilles, tanks, castillo starter bars and wall protection are now the standalone assets (parts zaguan, tinaco and varillas replaced by their subtrees); slabs and castillos are a separate concrete part; new choices for gate, grille, ironwork colour, protection, tank and bottles; unfinished front wall no longer crosses the gate opening."
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Classic smooth rooftop tank with lugged lid and gooseneck air vent; corrugated starter bars with loose ties on castillos; exposed rebar as its own rusty part when varillas_expuestas is on."
 
 [[changelog]]
 version = "0.1.0"

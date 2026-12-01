@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Carnicería con garrafones", en = "Butcher with water jugs" }
+regions = ["MX"]
+
+[params]
+giro = "carniceria"
+toldo = "ninguno"
+nevera = "garrafones"
+acabado = "aplanado_pintado"
+rotulos = 0.5

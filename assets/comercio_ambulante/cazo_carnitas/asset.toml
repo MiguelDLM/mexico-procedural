@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "cazo_carnitas"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["cazo", "carnitas", "cobre", "carnicería", "santa clara del cobre"]
+regions = ["MX"]
+
+[name]
+es = "Cazo de carnitas"
+en = "Carnitas cauldron"
+
+[description]
+es = "Cazo de cobre martillado o acero sobre base con quemador, con manteca, carnitas y pala."
+en = "Hammered copper or steel cauldron on a burner stand, with lard, fried pork and paddle."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 9000
+lod1 = 2250
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "base"
+role = "body"
+collision = "cylinder"
+physics_material = "acero"
+mass = { kg = 18.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cazo"
+role = "body"
+collision = "cylinder"
+physics_material = "acero"
+mass = { kg = 14.0 }
+joint = "fixed"
+detachable = false
+parent = "base"
+
+[[parts]]
+name = "contenido"
+role = "body"
+repeat = "lleno"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 15.0 }
+joint = "fixed"
+detachable = false
+parent = "cazo"
+
+[[parts]]
+name = "carne"
+role = "body"
+repeat = "lleno"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 8.0 }
+joint = "fixed"
+detachable = false
+parent = "cazo"
+
+[[parts]]
+name = "pala"
+role = "handle"
+repeat = "lleno"
+collision = "none"
+physics_material = "madera"
+mass = { kg = 1.2 }
+joint = "fixed"
+detachable = false
+parent = "cazo"
+
+[[sockets]]
+name = "SOCKET_cazo"
+purpose = "Centre of the rim."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models cazo de acero inoxidable 130 L (0.92 × 0.39 × 0.82 m listed) and its 0.6 m stand: wide mouth, two handles, drum stand with fire door. Looked at as thumbnails and listed dimensions only. Files not committed."
+used_for = ["diametro", "base"]
+
+[[references]]
+kind = "estimate"
+citation = "Rim diameter 0.45 to 1.2 m, depth 0.42 of the radius, copper finish and filling: estimated."
+used_for = ["perfil", "contenido"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

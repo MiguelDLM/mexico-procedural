@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Hielo y agua purificada", en = "Ice and water" }
+regions = ["MX"]
+
+[params]
+paleta = "fria"
+nevera_1 = "hielo"
+nevera_2 = "garrafones"
+acabado = "aplanado_azul"
+color_herreria = "blanco"
+anuncio = "bandera"
+color_anuncio = "azul"

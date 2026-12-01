@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Reja de tijera a medio correr", en = "Scissor grille half open" }
+regions = ["MX"]
+
+[params]
+tipo = "tijera"
+apertura = 0.5
+hojas_tijera = 2
+color = "negro"

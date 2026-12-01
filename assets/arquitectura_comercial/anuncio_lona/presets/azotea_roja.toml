@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Azotea", en = "Rooftop sign" }
+regions = ["MX"]
+
+[params]
+montaje = "azotea"
+color = "roja"
+ancho = 3.60
+alto = 1.20

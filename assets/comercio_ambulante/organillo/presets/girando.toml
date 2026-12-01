@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Manivela a medio giro", en = "Crank half turned" }
+regions = ["MX"]
+
+[params]
+giro = 180.0
+acabado = "oscuro"

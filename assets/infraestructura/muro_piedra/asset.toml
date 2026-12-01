@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "muro_piedra"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["albarrada", "tecorral", "cerca de piedra", "muro de piedra", "mampostería", "piedra braza", "barda", "yucatán"]
+regions = ["MX"]
+
+[name]
+es = "Muro de piedra (albarrada, tecorral, mampostería)"
+en = "Stone wall (albarrada, dry field wall, rubble masonry)"
+
+[description]
+es = "Muros de piedra mexicanos: albarrada yucateca de caliza en seco con piedras redondeadas y juntas abiertas, tecorral o cerca de piedra volcánica del altiplano y occidente, y mampostería de piedra braza junteada con mortero. Caras en talud, remate de piedras paradas o cadena de concreto con protección de corona opcional (asset proteccion_barda)."
+en = "Mexican stone walls: Yucatán dry limestone albarrada with rounded stones and open joints, dry volcanic-stone field wall of the central and western highlands, and mortared piedra braza rubble masonry. Battered faces, stones-on-edge or concrete coping with optional crest protection (proteccion_barda asset)."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 80000
+lod1 = 8000
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "proteccion_barda"
+version = "^0.1"
+
+[[parts]]
+name = "muro"
+role = "body"
+collision = "convex"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "piedras"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muro"
+
+[[sockets]]
+name = "SOCKET_cima"
+purpose = "Centre of the wall crest, after the coping: place a proteccion_barda here."
+
+[[sockets]]
+name = "SOCKET_extremo_izq"
+purpose = "Left end of the wall at ground level: snap the next wall segment here."
+
+[[sockets]]
+name = "SOCKET_extremo_der"
+purpose = "Right end of the wall at ground level."
+
+[[references]]
+kind = "literature"
+citation = "Descriptions of Yucatán albarradas (dry-stacked limestone boundary walls of houselots and fields, typically ≈ 1–1.5 m high and ≈ 0.5–1 m thick, no mortar, rounded field stones) in Maya houselot archaeology and ethnography literature (e.g. Hutson et al., 'Ancient Maya houselot walls', and INAH regional studies)."
+used_for = ["albarrada", "altura", "espesor"]
+
+[[references]]
+kind = "estimate"
+citation = "Tecorral / dry volcanic field walls of the Altiplano and western Mexico (≈ 1.0–1.4 m high, 0.5–0.7 m base, blocky basalt, stones-on-edge coping) and mortared piedra braza walls with concrete coping and broken-glass crests: estimated from common rural and urban practice; to be replaced with field measurements."
+used_for = ["tecorral", "mamposteria", "talud", "piedra", "remate"]
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models 9dcad36a-88e4-455e-813a-da3f1af4b1f1 (stone wall, 5.7 × 1.87 × 0.20 m) and cba1a6d348352a546f2077ca6f2d7768 (stone field fence): stone size and coursing only. Files not committed."
+used_for = ["piedra"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version: albarrada, tecorral and mortared rubble masonry with copings."

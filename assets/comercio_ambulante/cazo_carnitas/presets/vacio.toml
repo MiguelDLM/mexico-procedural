@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cazo vacío de acero", en = "Empty steel pot" }
+regions = ["MX"]
+
+[params]
+lleno = 0
+material_cazo = "inoxidable"

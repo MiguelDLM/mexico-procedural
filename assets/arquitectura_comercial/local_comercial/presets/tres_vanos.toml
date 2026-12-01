@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tres vanos: abierto, a medias y cerrado", en = "Three openings" }
+regions = ["MX"]
+
+[params]
+ancho = 8.0
+n_vanos = 3
+apertura_1 = 1.0
+apertura_2 = 0.55
+apertura_3 = 0.0
+toldo = "lamina"
+acabado = "aplanado_azul"

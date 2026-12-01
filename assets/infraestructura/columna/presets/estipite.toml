@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Estípite", en = "Estipite" }
+regions = ["MX"]
+
+[params]
+orden = "estipite"
+alto = 3.2

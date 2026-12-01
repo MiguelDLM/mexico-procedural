@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Barda de piedra braza con cadena", en = "Rubble masonry wall with concrete coping" }
+regions = ["MX"]
+
+[params]
+tipo = "mamposteria"
+longitud = 4.0
+altura = 2.0
+espesor = 0.40
+talud = 0.03
+piedra = 0.28
+remate = "cadena"
+proteccion = "vidrios"

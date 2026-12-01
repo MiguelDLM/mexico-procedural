@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "tronco_carnicero"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["tronco", "tajo", "carnicería", "hacha"]
+regions = ["MX"]
+
+[name]
+es = "Tronco de carnicero"
+en = "Butcher's block"
+
+[description]
+es = "Tajo de tronco con corteza, cara de corte, aro de fierro y hacha de carnicero."
+en = "Trunk chopping block with bark, end grain, iron hoop and cleaver."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 1500
+lod1 = 375
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "tronco"
+role = "body"
+collision = "cylinder"
+physics_material = "madera"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cara"
+role = "body"
+collision = "none"
+physics_material = "madera"
+mass = { kg = 4.0 }
+joint = "fixed"
+detachable = false
+parent = "tronco"
+
+[[parts]]
+name = "aro"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 2.0 }
+joint = "fixed"
+detachable = false
+parent = "tronco"
+
+[[parts]]
+name = "cuchilla"
+role = "body"
+repeat = "cuchillo"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 1.0 }
+joint = "free"
+detachable = false
+parent = "tronco"
+
+[[parts]]
+name = "mango"
+role = "handle"
+repeat = "cuchillo"
+collision = "none"
+physics_material = "madera"
+mass = { kg = 0.2 }
+joint = "fixed"
+detachable = false
+parent = "tronco"
+
+[[sockets]]
+name = "SOCKET_corte"
+purpose = "Centre of the cutting face."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models tronco con machete (0.94 × 0.93 × 1.03 m listed): trunk and cleaver arrangement. Looked at as thumbnails and listed dimensions only. Files not committed."
+used_for = ["forma"]
+
+[[references]]
+kind = "estimate"
+citation = "Diameter 0.35 to 0.9 m and height 0.55 to 0.95 m: estimated."
+used_for = ["diametro", "altura"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

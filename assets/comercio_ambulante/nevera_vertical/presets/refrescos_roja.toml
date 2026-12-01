@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Refrescos, dos puertas", en = "Soft drinks, two doors" }
+regions = ["MX"]
+
+[params]
+tipo = "refrescos"
+puertas = 2
+ancho = 1.10
+color = "rojo"

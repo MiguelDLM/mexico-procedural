@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "rotulos_muro"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["rótulo", "letrero", "publicidad", "muro", "placa", "manta"]
+regions = ["MX"]
+
+[name]
+es = "Rótulos y publicidad de muro"
+en = "Wall advertising clutter"
+
+[description]
+es = "Conjunto de publicidad pegada o pintada en los muros de locales: fondos pintados a mano con panel blanco en blanco, placas de lámina rectangulares y redondas, mantas colgadas y avisos de papel, repartidos sin traslapes."
+en = "Cluster of wall advertising: hand-painted fields with blank white panels, rectangular and round sheet plates, hanging banners and pasted notices, laid out without overlaps. Colours only, no brands."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 3000
+lod1 = 750
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "herrajes"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 0.5 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "fondo"
+role = "sign"
+repeat = 3
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 2.0 }
+joint = "fixed"
+detachable = false
+parent = "herrajes"
+
+[[parts]]
+name = "blanco"
+role = "sign"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "herrajes"
+
+[[parts]]
+name = "papeles"
+role = "sign"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 0.1 }
+joint = "fixed"
+detachable = false
+parent = "herrajes"
+
+[[parts]]
+name = "mantas"
+role = "sign"
+repeat = 3
+collision = "none"
+physics_material = "lona"
+mass = { kg = 0.5 }
+joint = "fixed"
+detachable = false
+parent = "herrajes"
+
+[[sockets]]
+name = "SOCKET_muro"
+purpose = "Wall plane origin: bottom centre of the zone."
+
+[[references]]
+kind = "estimate"
+citation = "Layout and proportions of painted fields, enamelled plates, banners and paper notices seen on shop walls. Estimated."
+used_for = ["distribución"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

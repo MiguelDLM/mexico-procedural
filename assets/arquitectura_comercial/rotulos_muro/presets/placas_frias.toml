@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Placas frías", en = "Cool sheet plates" }
+regions = ["MX"]
+
+[params]
+estilo = "placas"
+paleta = "fria"
+densidad = 0.8

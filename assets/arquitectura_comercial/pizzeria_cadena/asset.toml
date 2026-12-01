@@ -1,0 +1,175 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "pizzeria_cadena"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["pizzería", "cadena", "comida rápida", "franquicia", "fachada"]
+regions = ["MX"]
+
+[name]
+es = "Pizzería de cadena (sin marca)"
+en = "Chain pizza shop (brand-free)"
+
+[description]
+es = "Local de pizzería de cadena de dos tonos: frente de cristal con puerta, marquesina corta, alto pretil de color con panel de anuncio en blanco, equipos en azotea y pilón opcional; sin marcas ni logotipos."
+en = "Two-tone chain pizza take-away building: glass front with door, short canopy, tall coloured parapet with a blank sign panel, rooftop units and optional pylon; no brands or logos."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 90000
+lod1 = 22500
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "anuncio_lona"
+version = "^0.1"
+
+[[parts]]
+name = "muros"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "losas"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "fachada_color"
+role = "body"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 80.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "anuncio"
+role = "sign"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 40.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "marco_anuncio"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 15.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "marcos"
+role = "body"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 60.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "vitrinas"
+role = "glass"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "puerta"
+role = "door"
+collision = "box"
+physics_material = "aluminio"
+mass = { kg = 25.0 }
+joint = "hinge"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "vidrio_puerta"
+role = "glass"
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "puerta"
+
+[[parts]]
+name = "marquesina"
+role = "body"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 90.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "equipos"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 300.0 }
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[brand_slots]]
+name = "anuncio_pretil"
+width_m = 5.3
+height_m = 1.36
+purpose = "Large sign panel on the parapet (blank default)."
+
+[[brand_slots]]
+name = "pilon_cara"
+width_m = 1.1
+height_m = 1.6
+purpose = "Pylon sign face (blank default)."
+
+[[sockets]]
+name = "SOCKET_interior"
+purpose = "Centre of the shop floor."
+
+[[sockets]]
+name = "SOCKET_banqueta"
+purpose = "Sidewalk centre in front."
+
+[[sockets]]
+name = "SOCKET_anuncio"
+purpose = "Centre of the parapet sign."
+
+[[references]]
+kind = "estimate"
+citation = "Massing (small building with a tall coloured parapet, glass front, door at one end, rooftop units) from the thumbnail and bounds of a published model of a pizza-chain shop (CC BY; model units about 8.5 × 9 m footprint). Brand, logo and colours of the real chain are deliberately not reproduced; heights estimated."
+used_for = ["ancho", "fondo", "pretil"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

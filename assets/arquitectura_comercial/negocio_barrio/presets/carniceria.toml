@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Carnicería y carnitas", en = "Butcher" }
+regions = ["MX"]
+
+[params]
+giro = "carniceria"
+acabado = "aplanado_pintado"
+color_toldo = "verde"
+toldo = "lona"
+color_anuncio = "amarillo"

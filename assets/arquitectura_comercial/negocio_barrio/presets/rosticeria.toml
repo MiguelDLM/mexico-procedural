@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rosticería", en = "Rotisserie" }
+regions = ["MX"]
+
+[params]
+giro = "rosticeria"
+acabado = "aplanado_amarillo"
+color_anuncio = "rojo"

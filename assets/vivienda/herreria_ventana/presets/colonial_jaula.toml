@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Reja colonial con salida", en = "Colonial box-out grille" }
+regions = ["MX"]
+
+[params]
+ancho = 1.10
+alto = 1.60
+patron = "colonial"
+color = "negro"
+salida = 0.18

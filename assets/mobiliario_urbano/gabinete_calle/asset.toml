@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "gabinete_calle"
+category = "mobiliario_urbano"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["gabinete", "telecomunicaciones", "fibra óptica", "calle", "pegotes"]
+regions = ["MX"]
+
+[name]
+es = "Gabinete de calle con calcomanías"
+en = "Street cabinet with stickers"
+
+[description]
+es = "Gabinete metálico de equipo de telecomunicaciones o eléctrico sobre base de concreto, con dos puertas con persianas, herraje y la capa de calcomanías y carteles que suele cubrirlo."
+en = "Sheet-steel street cabinet for telecom or electrical equipment on a concrete plinth with two louvred doors, hasp and the usual layer of stickers and posters."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 22000
+lod1 = 5500
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "rotulos_muro"
+version = "^0.1"
+
+[[parts]]
+name = "base"
+role = "body"
+collision = "box"
+physics_material = "concreto"
+mass = { kg = 150.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 55.0 }
+joint = "fixed"
+detachable = false
+parent = "base"
+
+[[parts]]
+name = "puerta"
+role = "door"
+repeat = 2
+collision = "box"
+physics_material = "acero"
+mass = { kg = 8.0 }
+joint = "hinge"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "herrajes"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 0.3 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[sockets]]
+name = "SOCKET_frente"
+purpose = "Standing point in front of the doors."
+
+[[references]]
+kind = "estimate"
+citation = "Layout from the thumbnail of a published model of a sticker-covered street fibre-optic box (CC BY; the scene is not in metres) and street photos; 0.9 × 0.45 × 1.3 m on an 18 cm plinth are estimates."
+used_for = ["ancho", "alto", "fondo"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

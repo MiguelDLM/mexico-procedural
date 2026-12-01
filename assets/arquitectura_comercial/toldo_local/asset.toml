@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "toldo_local"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["toldo", "tejabán", "marquesina", "lona", "sombra", "local"]
+regions = ["MX"]
+
+[name]
+es = "Toldo / techado de local"
+en = "Shopfront awning or canopy"
+
+[description]
+es = "Sombra al frente de un local: toldo enrollable de brazos, capota curva, lona fija, tejabán de lámina con o sin postes o marquesina de concreto."
+en = "Shade over a shopfront: retractable arm awning, curved hood, fixed canvas, corrugated sheet roof with or without posts, or concrete canopy slab."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 8000
+lod1 = 2000
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cubierta"
+role = "canopy"
+repeat = 2
+collision = "box"
+physics_material = "lona"
+mass = { kg = 6.0 }
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "barra"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 5.0 }
+joint = "slider"
+detachable = false
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_frente"
+purpose = "Front edge of the shade, centre."
+
+[[references]]
+kind = "estimate"
+citation = "Projection 0.5 to 2.5 m, fixing height 2.3 to 4.5 m, slope, stripe width 28 cm, 17 cm valance, 76 mm sheet corrugation and tube sizes: estimated from common shopfronts; to be replaced with supplier sheets and measurements."
+used_for = ["todo"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

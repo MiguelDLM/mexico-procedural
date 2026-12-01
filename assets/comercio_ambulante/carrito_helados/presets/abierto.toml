@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tapas abiertas con sombrilla", en = "Open with umbrella" }
+regions = ["MX"]
+
+[params]
+tapas = 0.8
+sombrilla = true
+color = "blanco"

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Poste simple", en = "Simple pole" }
+regions = ["MX"]
+
+[params]
+montaje = "poste"
+cabezas = 2
+estado = "verde"

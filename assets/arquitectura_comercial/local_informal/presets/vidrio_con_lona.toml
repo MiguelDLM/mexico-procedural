@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Vidrio corredizo con lona", en = "Sliding glass with canvas shade" }
+regions = ["MX"]
+
+[params]
+vidrio = true
+ventanilla = false
+ventana_abierta = 0.6
+toldo = "lona"
+color_toldo = "roja"
+nevera_1 = "hielo"
+acabado = "aplanado_amarillo"
+anuncio = "pared"
+color_anuncio = "roja"
+anuncio_encendido = true

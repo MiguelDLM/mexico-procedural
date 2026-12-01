@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Puerta abierta", en = "Door open" }
+regions = ["MX"]
+
+[params]
+abierta = 0.75

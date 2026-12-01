@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Portales de plaza, 6 arcos", en = "Plaza arcade, 6 bays" }
+regions = ["MX"]
+
+[params]
+arcos = 6
+acabado = "aplanado_amarillo"

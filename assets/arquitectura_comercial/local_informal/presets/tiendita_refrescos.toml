@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tiendita de ventana", en = "Window shop" }
+regions = ["MX"]
+
+[params]

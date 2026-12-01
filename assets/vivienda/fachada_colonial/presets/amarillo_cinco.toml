@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cinco ejes amarillos", en = "Five yellow bays" }
+regions = ["MX"]
+
+[params]
+vanos = 5
+acabado = "aplanado_amarillo"
+balcon_estilo = "rombos"
+puerta_abierta = 0.6

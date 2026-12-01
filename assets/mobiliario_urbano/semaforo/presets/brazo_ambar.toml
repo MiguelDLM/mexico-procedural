@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Brazo con ámbar", en = "Mast arm, amber" }
+regions = ["MX"]
+
+[params]
+estado = "ambar"
+cabezas = 3
+brazo = 6.0

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Vigueta y bovedilla antes del colado", en = "Joist-and-block slab before pouring" }
+regions = ["MX"]
+
+[params]
+sistema = "vigueta_bovedilla"
+ancho = 4.0
+largo = 3.5
+bovedilla = "poliestireno"
+relleno = 0

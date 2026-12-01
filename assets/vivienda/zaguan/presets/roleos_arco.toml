@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Zaguán con roleos y copete en arco", en = "Gate with scrolls and arched top" }
+regions = ["MX"]
+
+[params]
+ancho = 3.2
+alto = 2.30
+diseno = "lamina_roleos"
+apertura = "abatible"
+n_hojas = 2
+peatonal = 0
+arco = 0.30
+color = "negro"

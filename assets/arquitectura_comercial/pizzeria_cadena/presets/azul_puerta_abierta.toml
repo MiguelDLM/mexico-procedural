@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Azul con puerta abierta", en = "Blue, door open" }
+regions = ["MX"]
+
+[params]
+principal = "azul"
+puerta_abierta = 0.7
+pilon = false

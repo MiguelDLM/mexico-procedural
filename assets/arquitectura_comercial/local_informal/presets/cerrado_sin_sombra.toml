@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cerrado, sin sombra", en = "Closed, no shade" }
+regions = ["MX"]
+
+[params]
+ventana_abierta = 0.0
+neveras_abiertas = 0.0
+caballete = false
+rotulos = 0.9
+acabado = "aplanado_verde"

@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "balcon_herreria"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["balcón", "herrería", "barandal", "volutas", "fachada"]
+regions = ["MX"]
+
+[name]
+es = "Balcón con barandal de herrería"
+en = "Wrought-iron balcony"
+
+[description]
+es = "Balcón volado con losa sobre ménsulas, piso de madera, concreto o cantera y barandal de herrería lisa, con volutas o rombos; se ancla al muro de fachada."
+en = "Projecting balcony with slab on corbels, wood, concrete or stone floor and a plain, scrolled or diamond wrought-iron railing; attaches to a facade wall."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 6000
+lod1 = 1500
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "losa"
+role = "body"
+collision = "box"
+physics_material = "concreto"
+mass = { kg = 380.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "piso"
+role = "body"
+collision = "none"
+physics_material = "madera"
+mass = { kg = 25.0 }
+joint = "fixed"
+detachable = false
+parent = "losa"
+
+[[parts]]
+name = "barandal"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 40.0 }
+joint = "fixed"
+detachable = false
+parent = "losa"
+
+[[sockets]]
+name = "SOCKET_puerta"
+purpose = "Threshold of the balcony door."
+
+[[references]]
+kind = "estimate"
+citation = "Scrolled wrought-iron balcony railing with wooden floor from the thumbnail of a published model (CC BY) and colonial facade photos; 1.0 m railing height follows the usual minimum guard height, other sizes estimated."
+used_for = ["alto", "vuelo", "volutas"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

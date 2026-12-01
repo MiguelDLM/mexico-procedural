@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Capota azul", en = "Blue hood" }
+regions = ["MX"]
+
+[params]
+tipo = "capota"
+color = "azul"
+vuelo = 0.9

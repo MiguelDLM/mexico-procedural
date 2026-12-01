@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "rotonda_columnas"
+category = "infraestructura"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["rotonda", "columnas", "monumento", "plaza", "cantera"]
+regions = ["MX"]
+
+[name]
+es = "Rotonda de columnas"
+en = "Colonnade rotunda"
+
+[description]
+es = "Monumento circular con anillo de columnas (toscano, dórico o jónico) sobre plataforma escalonada y entablamento circular con dentellones y banda de inscripción en blanco; compuesto con los assets columna y entablamento."
+en = "Circular monument with a ring of columns (Tuscan, Doric or Ionic) on a stepped platform and a circular entablature with dentils and a blank inscription band; composed from the column and entablature assets."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 120000
+lod1 = 30000
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "columna"
+version = "^0.2"
+
+[[uses]]
+id = "entablamento"
+version = "^0.1"
+
+[[parts]]
+name = "plataforma"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[sockets]]
+name = "SOCKET_centro"
+purpose = "Centre of the rotunda floor."
+
+[[references]]
+kind = "estimate"
+citation = "Ring of columns with entablature from the thumbnail and bounds of a published model of a Jalisco rotunda (CC BY-NC, measured only for research: 11.1 m across and 4.5 m tall in model units, not verified against the real monument); detail now from the column and entablature assets."
+used_for = ["radio", "alto", "columnas"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Composed from columna (fluted doric/tuscan/ionic with moulded base and capital) and entablamento (architrave, frieze, dentil cornice)."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "organillo"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["organillo", "música", "organillero", "carreta"]
+regions = ["MX"]
+
+[name]
+es = "Organillo de manivela"
+en = "Barrel organ"
+
+[description]
+es = "Organillo de organillero: caja de madera con panel pintado, fila de tubos de latón, manivela lateral que gira y carreta de cuatro ruedas de madera."
+en = "Street barrel organ: wooden case with painted panel, row of brass pipes, a side crank that turns and a four-wheel wooden carriage."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 9000
+lod1 = 2250
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "caja"
+role = "body"
+collision = "box"
+physics_material = "madera"
+mass = { kg = 60.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "panel"
+role = "body"
+collision = "none"
+physics_material = "madera"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "friso"
+role = "body"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 0.5 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "tubos"
+role = "body"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 4.0 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "manivela"
+role = "handle"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 0.5 }
+joint = "hinge"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "carreta"
+role = "body"
+collision = "box"
+physics_material = "madera"
+mass = { kg = 15.0 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "rueda"
+role = "body"
+repeat = 4
+collision = "cylinder"
+physics_material = "madera"
+mass = { kg = 3.0 }
+joint = "hinge"
+detachable = false
+parent = "carreta"
+
+[[sockets]]
+name = "SOCKET_organillero"
+purpose = "Where the organ grinder stands, at the rear."
+
+[[references]]
+kind = "estimate"
+citation = "Look of the case, pipes, crank and four-wheel carriage from the thumbnail of a published organillo model (not downloadable, so viewed only); sizes estimated from photos of organillos (about 0.6 × 0.5 × 1.2 m on a small cart)."
+used_for = ["caja", "tubos", "ruedas"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

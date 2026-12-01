@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rombos blancos", en = "White diamonds" }
+regions = ["MX"]
+
+[params]
+estilo = "rombos"
+color = "blanco"
+piso = "concreto"

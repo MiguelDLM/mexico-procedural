@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tramo de 1.30 m rojo", en = "1.3 m red section" }
+regions = ["MX"]
+
+[params]
+largo = 1.32
+color = "rojo"

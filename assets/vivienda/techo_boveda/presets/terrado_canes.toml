@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Terrado de vigas con canes", en = "Timber earth roof with beam ends" }
+regions = ["MX"]
+
+[params]
+sistema = "terrado"
+ancho = 4.0
+largo = 3.5
+sep_vigas = 0.60
+voladizo = 0.35
+relleno = 1

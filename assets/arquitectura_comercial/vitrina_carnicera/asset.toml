@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "vitrina_carnicera"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["vitrina", "carnicería", "refrigerador", "mostrador"]
+regions = ["MX"]
+
+[name]
+es = "Vitrina carnicera"
+en = "Butcher's display counter"
+
+[description]
+es = "Vitrina refrigerada de carnicería con cristal inclinado, charolas, repisa, mesa de trabajo y cortes."
+en = "Refrigerated butcher counter with sloped glass, trays, shelf, work top and cuts."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 9000
+lod1 = 2250
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "mueble"
+role = "body"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = { kg = 160.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "accesorios"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 25.0 }
+joint = "fixed"
+detachable = false
+parent = "mueble"
+
+[[parts]]
+name = "vidrio"
+role = "glass"
+collision = "box"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "mueble"
+
+[[parts]]
+name = "patas"
+role = "leg"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 4.0 }
+joint = "fixed"
+detachable = false
+parent = "mueble"
+
+[[parts]]
+name = "carne"
+role = "body"
+repeat = 2
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 6.0 }
+joint = "fixed"
+detachable = false
+parent = "mueble"
+
+[[sockets]]
+name = "SOCKET_carnicero"
+purpose = "Standing point behind the counter."
+
+[[references]]
+kind = "catalogue"
+citation = "Mexican refrigerated butcher counter data sheets (Torrey TEC130 and TEC250): section lengths of about 1.32 m and 2.5 m, curved or tilting front glass, steel work counter."
+used_for = ["largo"]
+
+[[references]]
+kind = "estimate"
+citation = "Depth 1.05 m, heights and trays: estimated."
+used_for = ["perfil", "carne"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

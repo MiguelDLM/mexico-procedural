@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Sin toldo", en = "No shade" }
+regions = ["MX"]
+
+[params]
+toldo = "ninguno"
+n_vanos = 2
+apertura_1 = 1.0
+apertura_2 = 0.0
+tipo_cortina = "tira_plana"
+acabado = "aplanado_azul"

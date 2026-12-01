@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tienda de abarrotes", en = "Grocery" }
+regions = ["MX"]
+
+[params]
+giro = "abarrotes"
+ancho = 5.5
+n_vanos = 2
+apertura_2 = 0.5
+acabado = "aplanado_azul"
+color_toldo = "azul"
+color_anuncio = "blanco"

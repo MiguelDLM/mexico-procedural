@@ -1,0 +1,136 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "carrito_helados"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["helados", "paletas", "carrito", "ambulante", "hielera"]
+regions = ["MX"]
+
+[name]
+es = "Carrito de helados y paletas"
+en = "Ice cream push-cart"
+
+[description]
+es = "Carrito de helados: caja aislada sobre chasis de tubo con dos ruedas grandes, dos tapas abatibles, manubrio trasero, campana, patas de apoyo y sombrilla opcional; paneles laterales en blanco para rotular."
+en = "Ice cream push-cart: insulated box on a tube chassis with two big wheels, two hinged lids, rear handle, bell, prop legs and optional umbrella; blank side panels."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 9000
+lod1 = 2250
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "caja"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 45.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "paneles"
+role = "sign"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "chasis"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 12.0 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "rueda"
+role = "body"
+repeat = 2
+collision = "cylinder"
+physics_material = "caucho"
+mass = { kg = 3.0 }
+joint = "hinge"
+detachable = false
+parent = "chasis"
+
+[[parts]]
+name = "rin"
+role = "body"
+repeat = 2
+collision = "none"
+physics_material = "acero"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "rueda"
+
+[[parts]]
+name = "tapa"
+role = "door"
+repeat = 2
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = { kg = 2.0 }
+joint = "hinge"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "campana"
+role = "body"
+collision = "none"
+physics_material = "aluminio"
+mass = { kg = 0.1 }
+joint = "fixed"
+detachable = false
+parent = "chasis"
+
+[[parts]]
+name = "mastil"
+role = "body"
+repeat = "sombrilla"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 0.6 }
+joint = "fixed"
+detachable = false
+parent = "caja"
+
+[[parts]]
+name = "sombrilla"
+role = "body"
+repeat = "sombrilla"
+collision = "none"
+physics_material = "lona"
+mass = { kg = 1.0 }
+joint = "fixed"
+detachable = false
+parent = "mastil"
+
+[[sockets]]
+name = "SOCKET_vendedor"
+purpose = "Where the vendor stands, behind the handle."
+
+[[references]]
+kind = "estimate"
+citation = "Shape and layout from the thumbnail of a published ice-cream cart model (insulated box over two big wheels, hinged lids, rear U handle) and shop photos; the model scene is not in metres so sizes are estimated: box 1.25 × 0.62 m, 0.42 m deep, wheels 0.54 m. Downloaded only to measure proportions; nothing copied."
+used_for = ["largo", "ancho", "ruedas"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

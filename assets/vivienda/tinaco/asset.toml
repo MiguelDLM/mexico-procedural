@@ -3,7 +3,7 @@
 schema = 1
 id = "tinaco"
 category = "vivienda"
-version = "0.1.0"
+version = "0.2.0"
 status = "draft"
 recipe = "recipe.py"
 tags = ["tinaco", "azotea", "agua", "vivienda", "plomeria", "cisterna"]
@@ -15,15 +15,15 @@ es = "Tinaco de azotea"
 en = "Mexican rooftop water tank"
 
 [description]
-es = "Tinaco mexicano de polietileno con costillas de refuerzo horizontales, tapa roscada, jarro de aire, válvula de descarga y base opcional de murete en cruz o estructura de herrería."
-en = "Mexican polyethylene rooftop water tank with horizontal stiffening ribs, threaded lid, air-vent pipe, discharge valve and optional cruciform masonry or steel stand."
+es = "Tinaco mexicano de polietileno: modelo clásico liso tricapa (hombro redondeado, tapa grande con orejas) o modelo con costillas; multiconector inferior con llave de paso, jarro de aire, línea de llenado con flotador, rebosadero y bases de murete en cruz, muretes de block con losa, base plástica de rayos o herrería."
+en = "Mexican polyethylene rooftop water tank: classic smooth three-layer model (rounded shoulder, large lugged lid) or ribbed model; bottom outlet fitting with ball valve, air-vent gooseneck, float-valve fill line, overflow and cruciform masonry, block-pier-and-slab, moulded plastic spoke or steel stands."
 
 [[authors]]
 name = "México Procedural contributors"
 roles = ["recipe", "references"]
 
 [budget]
-lod0 = 3500
+lod0 = 4000
 lod1 = 1200
 lod2 = 400
 texel_density = 256
@@ -67,6 +67,29 @@ joint = "fixed"
 detachable = false
 parent = "cuerpo"
 
+[[sockets]]
+name = "SOCKET_salida"
+purpose = "Foot of the downcomer on the roof slab, where the house supply line connects."
+
+[[sockets]]
+name = "SOCKET_tapa"
+purpose = "Lid seat on the top of the tank."
+
+[[references]]
+kind = "catalogue"
+citation = "Manufacturers' data sheets for Mexican three-layer polyethylene rooftop tanks (450–2,500 L): nominal diameter and overall height per capacity, smooth wall, Ø ≈ 0.55 m screw lid, bottom multiconnector outlet, top fill and overflow ports. Dimensions are facts; no brand, logo or registered design detail is reproduced."
+used_for = ["capacidad", "modelo", "tuberia"]
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community model 66a4a85e-6661-4f08-9408-6781baa814b4 (1,100 L smooth tank, Ø1.09 × 1.41 m): radial profile sampled locally for proportions only (wall to 0.815 H, rounded shoulder ≈ 0.10 m, flat top annulus, lid Ø ≈ 0.56 m × 0.15 m). File not committed."
+used_for = ["modelo", "tapa"]
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community model d53ef4d7-e93c-4bbd-af77-ac00af8c5eeb (moulded tank base, Ø1.20 × 0.10 m ring with radial spokes). File not committed."
+used_for = ["soporte"]
+
 [[references]]
 kind = "standard"
 citation = "NMX-C-374-ONNCCE (tinacos prefabricados de polietileno): capacidades comerciales típicas de 450 L (Ø0.85×0.99 m), 750 L (Ø1.10×1.05 m), 1,100 L (Ø1.10×1.40 m) y 2,500 L (Ø1.55×1.65 m), con jarro de aire superior y base rígida plana."
@@ -76,6 +99,11 @@ used_for = ["capacidad", "tuberia", "base"]
 kind = "estimate"
 citation = "Cruciform masonry support height (0.55 m) and tubular steel stand proportions estimated from standard Mexican residential rooftop installations and 3D Warehouse reference dbda31e8-03ad-41ca-b32c-fa02f9baa42c."
 used_for = ["soporte"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Classic smooth three-layer profile is now the default (ribbed kept as modelo = acostillado); large lugged lid; outlet fitting, gooseneck air vent, float fill line and overflow; new murete_block and base_plastica stands."
 
 [[changelog]]
 version = "0.1.0"

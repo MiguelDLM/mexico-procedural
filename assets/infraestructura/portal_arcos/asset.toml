@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "portal_arcos"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["portal", "arcos", "arcada", "plaza", "colonial", "columnas"]
+regions = ["MX"]
+
+[name]
+es = "Portal de arcos"
+en = "Arcade (portales)"
+
+[description]
+es = "Portal de arcos de plaza colonial: arcos de medio punto o rebajados sobre columnas toscanas o pilares, muro de enjutas con archivoltas, cornisa con dentellones y andador; de 2 a 12 arcos."
+en = "Colonial plaza arcade: round or segmental arches on Tuscan columns or piers, spandrel wall with archivolts, dentil cornice and walk; 2–12 arches."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 150000
+lod1 = 37500
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "columna"
+version = "^0.2"
+
+[[uses]]
+id = "entablamento"
+version = "^0.1"
+
+[[parts]]
+name = "muro"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "archivoltas"
+role = "body"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muro"
+
+[[parts]]
+name = "piso"
+role = "body"
+collision = "none"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muro"
+
+[[sockets]]
+name = "SOCKET_portal"
+purpose = "Plaza side in front of the arcade."
+
+[[references]]
+kind = "estimate"
+citation = "Arcade with round arches, Tuscan columns and plain cornice from Mexican colonial plazas and the Sketchfab / SketchUp references on Tuscan columns and cornices (viewed only); bay 3.0 m, height 4.2 m, wall 0.45 m estimated."
+used_for = ["luz", "alto", "arco"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

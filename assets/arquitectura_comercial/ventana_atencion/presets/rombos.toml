@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rombos sin ventanilla", en = "Diamond grille" }
+regions = ["MX"]
+
+[params]
+ventanilla = false
+reja = "rombos"
+color = "negro"

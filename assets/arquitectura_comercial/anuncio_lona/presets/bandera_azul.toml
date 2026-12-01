@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Bandera azul encendida", en = "Lit blue flag" }
+regions = ["MX"]
+
+[params]
+montaje = "bandera"
+color = "azul"
+ancho = 1.20
+alto = 0.80
+encendido = true
+doble_cara = true

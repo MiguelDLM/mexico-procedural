@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Seis varillas, puerta abierta", en = "Six spits, door open" }
+regions = ["MX"]
+
+[params]
+n_varillas = 6
+abierto = 1.0

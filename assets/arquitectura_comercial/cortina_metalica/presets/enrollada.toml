@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cortina enrollada sin caja", en = "Rolled up, bare roll" }
+regions = ["MX"]
+
+[params]
+apertura = 1.0
+caja = false

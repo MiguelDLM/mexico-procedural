@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rosticería sin sombra", en = "Rotisserie without shade" }
+regions = ["MX"]
+
+[params]
+giro = "rosticeria"
+toldo = "ninguno"
+caballete = true
+anuncio = "azotea"
+color_toldo = "roja"
+rotulos = 0.6

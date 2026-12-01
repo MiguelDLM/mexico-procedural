@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tecorral de piedra volcánica", en = "Dry volcanic field wall" }
+regions = ["MX-JAL", "MX-MIC", "MX-PUE", "MX-TLA", "MX-GUA"]
+
+[params]
+tipo = "tecorral"
+longitud = 4.0
+altura = 1.20
+espesor = 0.60
+talud = 0.10
+piedra = 0.32
+remate = "piedras_paradas"

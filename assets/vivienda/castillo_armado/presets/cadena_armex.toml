@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Cadena con armadura electrosoldada sin colar", en = "Bond beam with bare welded cage" }
+regions = ["MX"]
+
+[params]
+elemento = "cadena"
+seccion = "15x20"
+longitud = 3.00
+armado = "electrosoldado"
+espera = 0.40
+concreto = 0

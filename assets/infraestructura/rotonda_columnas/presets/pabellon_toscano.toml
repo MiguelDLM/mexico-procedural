@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Pabellón toscano pequeño", en = "Small tuscan pavilion" }
+regions = ["MX"]
+
+[params]
+columnas = 8
+radio = 3.0
+alto_columna = 2.6
+orden = "toscano"
+piedra = "piedra_caliza"
+escalones = 2

@@ -1,0 +1,82 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "cortina_metalica"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["cortina", "pecho de paloma", "cortina de acero", "local", "reja de tijera", "comercio"]
+regions = ["MX"]
+
+[name]
+es = "Cortina metálica de local"
+en = "Shopfront roller shutter"
+
+[description]
+es = "Cortina de acero de local comercial: pecho de paloma, tira plana, perforada o tubular que se enrolla (cerrada, a media altura o enrollada) con rollo, caja, guías, jaladeras y candados; o reja de tijera corrediza de una o dos hojas."
+en = "Mexican shopfront steel shutter: bellied, flat, slotted or tubular rolling curtain (closed, half drawn or rolled up) with roll, hood, guides, handles and padlocks; or a one- or two-leaf sliding scissor grille."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 16000
+lod1 = 4000
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "marco"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "mecanismo"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "marco"
+
+[[parts]]
+name = "hoja"
+role = "door"
+repeat = 2
+collision = "box"
+physics_material = "acero"
+mass = { kg = 20.0 }
+joint = "slider"
+detachable = false
+parent = "marco"
+
+[[sockets]]
+name = "SOCKET_vano"
+purpose = "Centre of the opening at floor level, on the facade plane."
+
+[[references]]
+kind = "catalogue"
+citation = "Mexican shutter suppliers (materialparacortinasmetalicas.com, cortinasalba.com.mx, mexicort.com): pecho de paloma slat with central fold, gauge 22 or 24, slat width about 5 to 6 cm (sources disagree), push, chain or motor drive."
+used_for = ["tipo"]
+
+[[references]]
+kind = "estimate"
+citation = "Slat section depth (17 mm), guide, hood (≈ 0.34 m) and roll sizes, wound-slat growth, scissor-grille spacing: estimated; no dimensioned drawing found."
+used_for = ["perfil", "caja", "rollo", "tijera"]
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models 3.12 × 3.43 m shutter with hood and related results: overall layout of hood, guides and visible roll. Looked at as thumbnails and listed dimensions only. Files not committed."
+used_for = ["marco"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

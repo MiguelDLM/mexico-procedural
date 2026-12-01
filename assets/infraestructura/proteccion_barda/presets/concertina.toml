@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Concertina sobre barda", en = "Concertina on a wall" }
+regions = ["MX"]
+
+[params]
+tipo = "concertina"
+longitud = 1.5

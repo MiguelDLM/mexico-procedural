@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Casa clásica con vidrios en la barda", en = "Classic house with glass-crested walls" }
+regions = ["MX"]
+
+[params]
+variante = "infonavit_1_nivel"
+frente = 7.0
+acabado = "aplanado"
+zaguan_diseno = "lamina_roleos"
+patron_ventana = "medio_sol"
+color_herreria = "negro"
+proteccion = "vidrios"
+tinaco_color = "beige"
+tinaco_base = "murete_block"

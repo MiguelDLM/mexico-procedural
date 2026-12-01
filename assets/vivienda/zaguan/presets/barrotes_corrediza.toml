@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Portón corredizo de barrotes con lanzas", en = "Sliding spear-bar gate" }
+regions = ["MX"]
+
+[params]
+ancho = 4.0
+alto = 2.0
+diseno = "barrotes_lanzas"
+apertura = "corrediza"
+n_hojas = 1
+peatonal = 0
+color = "verde"

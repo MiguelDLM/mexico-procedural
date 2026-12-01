@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Mantas y avisos", en = "Banners and notices" }
+regions = ["MX"]
+
+[params]
+estilo = "mantas"
+paleta = "viva"
+densidad = 0.6

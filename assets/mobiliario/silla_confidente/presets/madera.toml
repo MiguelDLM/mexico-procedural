@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Madera", en = "Wood" }
+regions = ["MX"]
+
+[params]
+material = "madera"
+balaustres = 7

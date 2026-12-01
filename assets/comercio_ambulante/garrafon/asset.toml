@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "garrafon"
+category = "comercio_ambulante"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["garrafón", "agua", "20 litros", "envase"]
+regions = ["MX"]
+
+[name]
+es = "Garrafón de agua de 20 L"
+en = "20 L water jug"
+
+[description]
+es = "Garrafón retornable de 19–20 litros con cuerpo acostillado, hombro redondeado, boca de 55 mm con reborde y tapa de presión de color, sin marcas ni etiquetas."
+en = "Returnable 19–20 litre water jug with ribbed body, rounded shoulder, 55 mm neck with flange and coloured snap cap; no marks or labels."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 2000
+lod1 = 500
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "cylinder"
+physics_material = "plastico_pp"
+mass = { kg = 1.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "tapa"
+role = "body"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 0.01 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[sockets]]
+name = "SOCKET_boca"
+purpose = "Mouth of the jug."
+
+[[references]]
+kind = "photo"
+citation = "Rack Plastico para Garrafones by jocarlos on Sketchfab (CC BY 4.0): the jug in that scene measures 0.250 m diameter by 0.433 m tall; radius profile (foot bands, shoulder band, dome, 56 mm neck) measured from it. Downloaded only to measure; not committed or redistributed; geometry is our own."
+used_for = ["altura", "diametro", "perfil", "cuello"]
+
+[[references]]
+kind = "photo"
+citation = "Sketchfab and shop photos of Mexican 20 L jugs (thumbnails only): two thick foot bands, one band under the shoulder, hand-grip recess on the side."
+used_for = ["aros", "mango"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Profile measured on a published model: 0.25 m diameter, 0.433 m tall, two foot bands, shoulder band, short dome, 56 mm neck, two grip recesses."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "local_informal"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["local", "informal", "ventana", "reja", "nevera", "hielo", "rótulos", "tiendita"]
+regions = ["MX"]
+
+[name]
+es = "Local informal con ventana de atención"
+en = "Informal shop with serving window"
+
+[description]
+es = "Cuarto de una casa convertido en negocio que atiende por una ventana con reja: puerta de lámina, muros con rótulos, neveras verticales de hielo, agua o refrescos en la banqueta, letrero de caballete, anuncio de lona opcional y, por defecto, sin techado al frente."
+en = "House room turned into a shop serving through a barred window: sheet door, advertising on walls, vertical ice / water / drink freezers on the sidewalk, A-frame sign, optional canvas sign and no front shade by default."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 190000
+lod1 = 47500
+lod2 = 600
+texel_density = 256
+
+[[uses]]
+id = "ventana_atencion"
+version = "^0.1"
+
+[[uses]]
+id = "rotulos_muro"
+version = "^0.1"
+
+[[uses]]
+id = "anuncio_lona"
+version = "^0.1"
+
+[[uses]]
+id = "nevera_vertical"
+version = "^0.2"
+
+[[uses]]
+id = "maquina_hielo"
+version = "^0.1"
+
+[[uses]]
+id = "rack_garrafones"
+version = "^0.2"
+
+[[uses]]
+id = "letrero_caballete"
+version = "^0.1"
+
+[[uses]]
+id = "toldo_local"
+version = "^0.1"
+
+[[parts]]
+name = "muros"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "losas"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "muros"
+
+[[parts]]
+name = "puerta"
+role = "door"
+repeat = "con_puerta"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 30.0 }
+joint = "hinge"
+detachable = false
+parent = "muros"
+
+[[sockets]]
+name = "SOCKET_interior"
+purpose = "Centre of the shop floor."
+
+[[sockets]]
+name = "SOCKET_cliente"
+purpose = "Customer standing point in front of the window."
+
+[[references]]
+kind = "estimate"
+citation = "Informal shops built into the front room of a house: barred serving window, sheet door, painted walls and freezers outside; layout and sizes estimated."
+used_for = ["todo"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

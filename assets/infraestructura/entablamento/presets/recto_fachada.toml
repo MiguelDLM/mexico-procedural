@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Recto para fachada", en = "Straight for a facade" }
+regions = ["MX"]
+
+[params]
+forma = "recto"
+largo = 9.0
+alto = 0.7
+piedra = "aplanado_pintado"
+inscripcion = false

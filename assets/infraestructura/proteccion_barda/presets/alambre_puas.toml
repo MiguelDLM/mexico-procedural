@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Alambre de púas", en = "Barbed wire" }
+regions = ["MX"]
+
+[params]
+tipo = "alambre_puas"
+longitud = 1.5

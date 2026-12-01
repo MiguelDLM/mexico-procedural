@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "entablamento"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["entablamento", "cornisa", "arquitrabe", "friso", "dentellones", "moldura"]
+regions = ["MX"]
+
+[name]
+es = "Entablamento con cornisa y dentellones"
+en = "Entablature with cornice and dentils"
+
+[description]
+es = "Entablamento clásico recto o circular: arquitrabe de tres fajas, friso con banda de inscripción en blanco y cornisa con óvolo, dentellones, corona y gola; para columnatas, rotondas y fachadas."
+en = "Straight or circular classical entablature: three-fascia architrave, frieze with blank inscription band, and cornice with ovolo, dentils, corona and cyma; for colonnades, rotundas and facades."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 40000
+lod1 = 10000
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "entablamento"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "dentellones"
+role = "body"
+repeat = "dentellones"
+collision = "none"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "entablamento"
+
+[[parts]]
+name = "inscripcion"
+role = "sign"
+repeat = "inscripcion"
+collision = "none"
+physics_material = "mamposteria"
+mass = { kg = 5.0 }
+joint = "fixed"
+detachable = false
+parent = "entablamento"
+
+[[sockets]]
+name = "SOCKET_base"
+purpose = "Underside of the architrave."
+
+[[references]]
+kind = "estimate"
+citation = "Profile (three fasces, plain frieze, ovolo, dentils, corona with drip, cyma) after the classical entablature and a SketchUp 3D Warehouse model of a cornice with dentils and modillions (0.4 m wide section) and Sketchfab cornice collections, viewed only; proportions simplified: architrave 1/3, frieze 1/3, cornice 1/3 of 0.92 m."
+used_for = ["perfil", "proporciones"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

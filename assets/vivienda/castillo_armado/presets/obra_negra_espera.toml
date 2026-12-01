@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Castillo colado con varillas de espera y botellas", en = "Cast tie column with capped starter bars" }
+regions = ["MX"]
+
+[params]
+elemento = "castillo"
+seccion = "15x15"
+longitud = 2.40
+varilla = "3"
+n_varillas = 4
+espera = 0.90
+remate = "abierto"
+concreto = 1
+botellas = 1

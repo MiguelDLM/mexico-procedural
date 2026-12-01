@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Transparente con tapa azul", en = "Clear with blue cap" }
+regions = ["MX"]
+
+[params]
+material = "claro"
+tapa = "azul"

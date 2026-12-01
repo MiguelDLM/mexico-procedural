@@ -1,0 +1,134 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "semaforo"
+category = "mobiliario_urbano"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["semáforo", "señalización", "vialidad", "cruce"]
+regions = ["MX"]
+
+[name]
+es = "Semáforo vehicular y peatonal"
+en = "Traffic signal"
+
+[description]
+es = "Semáforo de tres lentes con viseras en poste simple o brazo volado, con cabezas vehiculares de 1 a 4, cabeza peatonal opcional y fase iluminada (rojo, ámbar, verde o apagado)."
+en = "Three-lens traffic signal with hoods on a simple pole or mast arm, 1–4 vehicle heads, optional pedestrian head and a lit phase (red, amber, green or off)."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 9000
+lod1 = 2250
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "poste"
+role = "body"
+collision = "cylinder"
+physics_material = "acero"
+mass = { kg = 180.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cabeza"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 14.0 }
+joint = "fixed"
+detachable = false
+parent = "poste"
+
+[[parts]]
+name = "viseras"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 4.0 }
+joint = "fixed"
+detachable = false
+parent = "cabeza"
+
+[[parts]]
+name = "lente_roja"
+role = "body"
+collision = "none"
+physics_material = "vidrio"
+mass = { kg = 0.3 }
+joint = "fixed"
+detachable = false
+parent = "cabeza"
+
+[[parts]]
+name = "lente_ambar"
+role = "body"
+collision = "none"
+physics_material = "vidrio"
+mass = { kg = 0.3 }
+joint = "fixed"
+detachable = false
+parent = "cabeza"
+
+[[parts]]
+name = "lente_verde"
+role = "body"
+collision = "none"
+physics_material = "vidrio"
+mass = { kg = 0.3 }
+joint = "fixed"
+detachable = false
+parent = "cabeza"
+
+[[parts]]
+name = "peatonal"
+role = "body"
+repeat = "peatonal"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 5.0 }
+joint = "fixed"
+detachable = false
+parent = "poste"
+
+[[parts]]
+name = "peatonal_alto"
+role = "body"
+repeat = "peatonal"
+collision = "none"
+physics_material = "vidrio"
+mass = { kg = 0.2 }
+joint = "fixed"
+detachable = false
+parent = "peatonal"
+
+[[parts]]
+name = "peatonal_siga"
+role = "body"
+repeat = "peatonal"
+collision = "none"
+physics_material = "vidrio"
+mass = { kg = 0.2 }
+joint = "fixed"
+detachable = false
+parent = "peatonal"
+
+[[sockets]]
+name = "SOCKET_base"
+purpose = "Base of the pole."
+
+[[references]]
+kind = "estimate"
+citation = "Head 0.36 × 0.30 × 0.80 m with 8-inch (0.2 m) lenses on a 0.25 m pitch: measured on the signal heads of a published model (Mexico City bus signals, CC BY; four heads of 0.385 m pitch over 1.54 m); pole and arm sizes estimated."
+used_for = ["cabeza", "lentes"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "banca_cemento"
+category = "mobiliario_urbano"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["banca", "cemento", "mampostería", "yucatán", "azulejos", "fachada"]
+regions = ["MX"]
+
+[name]
+es = "Banca de cemento de fachada"
+en = "Plastered masonry bench"
+
+[description]
+es = "Banca de mampostería aplanada pegada a la fachada, típica de Yucatán: zócalo, cuerpo con franja de azulejos opcional, asiento con bocel y respaldo bajo o alto."
+en = "Plastered masonry bench built against house facades, typical of Yucatán: plinth, body with optional tile band, seat with nosing and low or high back."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 3500
+lod1 = 875
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "box"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "azulejos"
+role = "body"
+repeat = "azulejos"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 2.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "azulejos_claro"
+role = "body"
+repeat = "azulejos"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 2.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[sockets]]
+name = "SOCKET_asiento"
+purpose = "Centre of the seat surface."
+
+[[references]]
+kind = "estimate"
+citation = "Bench against the facade (seat 0.45 m, 0.42 m deep, optional tiled front) after Yucatecan street photos and house models; sizes estimated."
+used_for = ["largo", "fondo", "alto"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Módulos de plástico", en = "Plastic modules" }
+regions = ["MX"]
+
+[params]
+tipo = "modular"
+columnas = 2
+niveles = 3
+tapa = "azul"

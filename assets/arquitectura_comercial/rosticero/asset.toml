@@ -1,0 +1,115 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "rosticero"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["rosticero", "pollo asado", "rosticería", "asador"]
+regions = ["MX"]
+
+[name]
+es = "Rosticero de pollos"
+en = "Chicken rotisserie"
+
+[description]
+es = "Rosticero de gas sobre patas con varillas giratorias, pollos, quemador trasero y puertas corredizas de cristal."
+en = "Gas rotisserie on legs with turning spits, chickens, rear burner and sliding glass doors."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 40000
+lod1 = 10000
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "mueble"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 90.0 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "quemador"
+role = "body"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 6.0 }
+joint = "fixed"
+detachable = false
+parent = "mueble"
+
+[[parts]]
+name = "varilla"
+role = "body"
+repeat = "n_varillas"
+collision = "none"
+physics_material = "acero"
+mass = { kg = 1.0 }
+joint = "hinge"
+detachable = false
+parent = "mueble"
+
+[[parts]]
+name = "pollo"
+role = "body"
+repeat = "n_varillas"
+collision = "none"
+physics_material = "ceramica"
+mass = { kg = 4.0 }
+joint = "fixed"
+detachable = false
+parent = "varilla"
+
+[[parts]]
+name = "puerta"
+role = "door"
+repeat = 2
+collision = "box"
+physics_material = "acero"
+mass = { kg = 4.0 }
+joint = "slider"
+detachable = false
+parent = "mueble"
+
+[[parts]]
+name = "vidrio"
+role = "glass"
+repeat = 2
+collision = "none"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "puerta"
+
+[[sockets]]
+name = "SOCKET_frente"
+purpose = "Working point in front."
+
+[[references]]
+kind = "photo"
+citation = "3D Warehouse community models Horno rosticero (1.45 × 1.87 × 0.54 m listed) and related rotisseries: cabinet on legs with two glass doors. Looked at as thumbnails and listed dimensions only. Files not committed."
+used_for = ["ancho", "forma"]
+
+[[references]]
+kind = "catalogue"
+citation = "Torrey RT27 and RT48 rotisserie data sheets: three and six spits, sliding glass door."
+used_for = ["n_varillas", "puerta"]
+
+[[references]]
+kind = "estimate"
+citation = "Spit spacing 22 cm and chicken shape: estimated."
+used_for = ["pollos"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

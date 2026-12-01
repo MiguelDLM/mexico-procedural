@@ -9,3 +9,7 @@ variante = "infonavit_2_niveles"
 acabado = "terracota"
 n_zaguan = 1
 n_tinaco = 1
+color_herreria = "cafe"
+patron_ventana = "colonial"
+proteccion = "concertina"
+tinaco_base = "herreria"
