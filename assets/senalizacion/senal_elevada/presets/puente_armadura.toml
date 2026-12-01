@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tipo puente en armadura (SID-15)", en = "Truss gantry (SID-15)" }
+regions = ["MX"]
+
+[params]
+configuracion = "puente"
+estructura = "armadura"
+claro = 16.0
+galibo = 5.50
+n_tableros = 3
+acabado = "galvanizado"

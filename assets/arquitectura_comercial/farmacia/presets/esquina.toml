@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Farmacia en esquina", en = "Corner pharmacy" }
+regions = ["MX"]
+
+[params]
+implantacion = "esquina"
+tipo_cenefa = "alta"
+frente = 15.0
+fondo = 12.0
+paleta = "crema"
+n_totem = 1

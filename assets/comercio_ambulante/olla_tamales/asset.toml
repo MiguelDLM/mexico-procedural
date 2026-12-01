@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "olla_tamales"
+category = "comercio_ambulante"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["tamales", "olla", "tamalera", "vaporera", "aluminio", "desayuno"]
+regions = ["MX"]
+
+[name]
+es = "Olla tamalera"
+en = "Tamale steamer pot"
+
+[description]
+es = "Olla vaporera de aluminio con tapa independiente, asas remachadas y rejilla interior, típica de los vendedores de tamales."
+en = "Aluminium steamer pot with a separate lid, riveted handles and an internal steamer rack, typical of street tamale vendors."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe"]
+
+[budget]
+lod0 = 4000
+texel_density = 512
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "cylinder"
+physics_material = "aluminio"
+mass = { kg = 2.5 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "tapa"
+role = "lid"
+collision = "convex"
+physics_material = "aluminio"
+mass = { kg = 0.6 }
+joint = "free"
+detachable = true
+break_impulse = 5.0
+parent = "cuerpo"
+parent_socket = "SOCKET_tapa"
+
+[[parts]]
+name = "asa"
+role = "handle"
+repeat = 2
+collision = "none"
+physics_material = "aluminio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "rejilla"
+role = "insert"
+collision = "none"
+physics_material = "aluminio"
+mass = "derived"
+joint = "free"
+detachable = false
+parent = "cuerpo"
+
+[[sockets]]
+name = "SOCKET_tapa"
+purpose = "Rest position of the lid on the rolled rim; the lid's origin coincides with it."
+
+[[references]]
+kind = "estimate"
+citation = "Typical capacities 20–50 L with diameters ≈ 32–45 cm and heights ≈ 35–50 cm, from the maintainer's research notes (2026-12-01) summarising Mexican cookware catalogues. Not yet verified against a manufacturer data sheet or a measured sample."
+used_for = ["diametro range", "altura range"]
+
+[[references]]
+kind = "estimate"
+citation = "Wall thickness, rim bead, lid dome, handle and rack dimensions estimated from general knowledge of pressed aluminium cookware; needs a measured sample."
+used_for = ["WALL", "BEAD", "lid", "asas", "rejilla"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Autopista de cuota", en = "Toll expressway" }
+regions = ["MX"]
+
+[params]
+ancho = 0.40
+alto = 0.70
+altura_libre = 1.00
+tipo_poste = "ptr"
+color_cara = "verde"

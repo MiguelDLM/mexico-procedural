@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "caseta_cobro"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["caseta", "cobro", "peaje", "autopista", "plaza", "pluma", "sct", "carretera"]
+regions = ["MX"]
+period = { from = 1980 }
+
+[name]
+es = "Caseta de cobro"
+en = "Highway toll plaza"
+
+[description]
+es = "Plaza de cobro de autopista mexicana (sin marcas reales) con islas de concreto, defensas tubulares, cabinas de peaje, plumas abatibles y techumbre con gálibo de 5.50 m."
+en = "Brand-free Mexican highway toll plaza with concrete islands, tubular crash barriers, toll booths, hinged barrier arms and 5.50 m clearance canopy."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 16000
+lod1 = 6000
+lod2 = 1500
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "techumbre"
+role = "canopy"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "cabina"
+role = "body"
+repeat = "n_carriles"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "pluma"
+role = "door"
+repeat = "n_carriles"
+collision = "box"
+physics_material = "aluminio"
+mass = { kg = 12.0 }
+joint = "hinge"
+detachable = true
+break_impulse = 60.0
+parent = "estructura"
+
+[[brand_slots]]
+name = "cenefa_caseta"
+width_m = 20.0
+height_m = 1.15
+purpose = "Canopy perimeter fascia band for highway operator signage (brand-free default)."
+
+[[references]]
+kind = "standard"
+citation = "NOM-034-SCT2/SEDATU-2022 & SICT highway toll plaza geometric specs: 3.50 m lane width, 5.50 m vertical canopy clearance, concrete bullnose islands with crash barriers."
+used_for = ["n_carriles", "galibo", "islas"]
+
+[[references]]
+kind = "estimate"
+citation = "Toll booth cabin dimensions (1.40 x 2.60 x 2.55 m), barrier arm length (2.90 m) and island curb dimensions (1.80 x 14.0 m) estimated from Mexican tollway installations."
+used_for = ["cabina", "pluma", "isla"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing brand-free Mexican highway toll plaza."

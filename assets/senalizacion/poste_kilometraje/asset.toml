@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "poste_kilometraje"
+category = "senalizacion"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["kilometraje", "poste", "carretera", "sct", "sict", "nom-034", "sii-14", "autopista"]
+regions = ["MX"]
+period = { from = 1994 }
+
+[name]
+es = "Poste de kilometraje (SII-14)"
+en = "Kilometre marker post (SII-14)"
+
+[description]
+es = "Señal informativa de identificación SII-14 (poste de kilometraje) para carreteras mexicanas conforme a la NOM-034-SCT2/SEDATU-2022."
+en = "Mexican highway kilometre marker sign (SII-14) per NOM-034-SCT2/SEDATU-2022."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 800
+lod1 = 300
+lod2 = 100
+texel_density = 1024
+
+[[parts]]
+name = "poste"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "tablero"
+role = "body"
+collision = "convex"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = true
+break_impulse = 80.0
+parent = "poste"
+parent_socket = "SOCKET_tablero"
+
+[[parts]]
+name = "cara"
+role = "sign"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 0.03 }
+joint = "fixed"
+detachable = false
+parent = "tablero"
+
+[[sockets]]
+name = "SOCKET_tablero"
+purpose = "Mounting point on the front (-Y) face of the post where the kilometre plate attaches."
+
+[[references]]
+kind = "standard"
+citation = "NOM-034-SCT2/SEDATU-2022, Señalización y dispositivos viales para calles y carreteras (DOF, 2023): señal informativa de identificación SII-14 (Poste de kilometraje), tablero vertical 30x75 cm / 40x70 cm."
+used_for = ["ancho", "alto", "altura_libre", "color_cara"]
+
+[[references]]
+kind = "estimate"
+citation = "Post cross-sections (76x38 mm U-channel, 51 mm PTR, 60.3 mm round pipe) and mounting clamp dimensions estimated from standard Mexican highway hardware specs."
+used_for = ["tipo_poste", "herrajes"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing NOM-034 SII-14 kilometre marker post."

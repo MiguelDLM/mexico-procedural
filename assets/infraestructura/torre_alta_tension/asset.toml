@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "torre_alta_tension"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["torre", "alta tensión", "eléctrica", "celosía", "línea", "transmisión", "infraestructura"]
+regions = ["MX"]
+period = { from = 1970 }
+
+[name]
+es = "Torre de alta tensión"
+en = "High-voltage transmission tower"
+
+[description]
+es = "Torre de celosía metálica troncopiramidal típica de líneas de transmisión en México (115, 230 y 400 kV), con dados de cimentación, crucetas, picos de hilo de guarda y cadenas de aisladores."
+en = "Tapered lattice steel transmission tower typical of Mexican 115/230/400 kV lines, with concrete foundation piers, crossarms, shield-wire peaks and suspension insulator strings."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 6000
+lod1 = 2200
+lod2 = 600
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "aisladores"
+role = "body"
+collision = "none"
+physics_material = "ceramica"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_guarda"
+purpose = "Top shield-wire peak anchor."
+
+[[references]]
+kind = "standard"
+citation = "Especificaciones de torres de transmisión en México (115 kV, 230 kV, 400 kV): torres troncopiramidales de acero galvanizado en celosía, alturas de 24–42 m, cadenas de aisladores de 1.4–3.2 m."
+used_for = ["tension", "altura", "crucetas", "aisladores"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing Mexican lattice high-voltage transmission towers."

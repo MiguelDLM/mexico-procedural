@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "senal_destino"
+category = "senalizacion"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["señal", "destino", "autopista", "bandera", "sid", "sir", "sct", "nom-034", "basura", "salida"]
+regions = ["MX"]
+period = { from = 1994 }
+
+[name]
+es = "Señal informativa de destino y aviso (SID / SIR)"
+en = "Highway destination and advisory sign (SID / SIR)"
+
+[description]
+es = "Señalización vial informativa de destino (SID-9, SID-10, SID-11) y recomendación (SIR) conforme a la NOM-034-SCT2/SEDATU-2022, en doble poste o estructura elevada tipo bandera."
+en = "Highway destination (SID-9, SID-10, SID-11) and advisory (SIR) road sign per NOM-034-SCT2/SEDATU-2022, on twin posts or overhead cantilever structure."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references", "textures"]
+
+[budget]
+lod0 = 1500
+lod1 = 600
+lod2 = 150
+texel_density = 1024
+
+[[parts]]
+name = "poste"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "tablero"
+role = "body"
+collision = "convex"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = true
+break_impulse = 250.0
+parent = "poste"
+parent_socket = "SOCKET_tablero"
+
+[[parts]]
+name = "cara"
+role = "sign"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 0.2 }
+joint = "fixed"
+detachable = false
+parent = "tablero"
+
+[[sockets]]
+name = "SOCKET_tablero"
+purpose = "Mounting centre on the front (-Y) side of the posts or cantilever arm."
+
+[[references]]
+kind = "standard"
+citation = "NOM-034-SCT2/SEDATU-2022, Señalización y dispositivos viales para calles y carreteras (DOF, 2023): señales informativas de destino SID-9, SID-10 (salida en autopista), SID-11 (confirmación de poblados), señales elevadas tipo bandera (gálibo mínimo 5.50 m) y señales de recomendación SIR."
+used_for = ["tipo", "montaje", "tamano", "altura_libre"]
+
+[[references]]
+kind = "estimate"
+citation = "Structural post profiles (76/102 mm PTR, 220 mm cantilever column, base plate) and rear mounting channel dimensions estimated from Mexican highway signage installation specs."
+used_for = ["montaje", "herrajes"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing NOM-034 SID-9/10/11 destination and SIR advisory signs."

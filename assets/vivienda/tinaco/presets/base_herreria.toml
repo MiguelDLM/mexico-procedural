@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tinaco azul con base de herrería", en = "Blue tank with steel stand" }
+regions = ["MX"]
+
+[params]
+capacidad = "1100l"
+color = "azul"
+soporte = "herreria"
+altura_base = 0.85
+con_tuberia = true

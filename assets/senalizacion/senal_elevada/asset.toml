@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "senal_elevada"
+category = "senalizacion"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["señal", "elevada", "pórtico", "bandera", "puente", "armadura", "sid-13", "sid-14", "sid-15", "sct", "nom-034"]
+regions = ["MX"]
+period = { from = 1994 }
+
+[name]
+es = "Señal elevada de autopista (SID-13 / 14 / 15)"
+en = "Overhead highway sign gantry (SID-13 / 14 / 15)"
+
+[description]
+es = "Estructuras para señalamiento elevado conforme a la NOM-034-SCT2/SEDATU-2022: bandera sencilla (SID-13), bandera doble (SID-14) y tipo puente/pórtico (SID-15), en sección cuadrada simple o armadura metálica."
+en = "Overhead highway sign structures per NOM-034-SCT2/SEDATU-2022: single cantilever (SID-13), double cantilever (SID-14), and full-span gantry (SID-15), in square box beam or steel lattice truss."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references", "textures"]
+
+[budget]
+lod0 = 8000
+lod1 = 3000
+lod2 = 800
+texel_density = 512
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "tablero"
+role = "sign"
+repeat = "n_tableros"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = true
+break_impulse = 300.0
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_viga"
+purpose = "Centre of the overhead beam/truss front (-Y) face."
+
+[[references]]
+kind = "standard"
+citation = "NOM-034-SCT2/SEDATU-2022 y Manual de Señalización Vial y Dispositivos de Seguridad (SICT/SCT): señales elevadas Bandera Sencilla (SID-13), Bandera Doble (SID-14) y Tipo Puente (SID-15), gálibo vertical mínimo de 5.50 m."
+used_for = ["configuracion", "galibo", "n_tableros"]
+
+[[references]]
+kind = "estimate"
+citation = "Square HSS box beam dimensions (250–350 mm), 4-chord lattice truss depth (0.70 m), and twin-column tower spacing estimated from standard Mexican highway gantry specifications."
+used_for = ["estructura", "armadura", "cuadrada"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing NOM-034 / SCT overhead sign structures (bandera sencilla, bandera doble, tipo puente)."

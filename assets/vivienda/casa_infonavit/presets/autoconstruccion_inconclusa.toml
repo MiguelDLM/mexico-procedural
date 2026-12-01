@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Autoconstrucción inconclusa", en = "Unfinished progressive self-build" }
+regions = ["MX"]
+
+[params]
+variante = "autoconstruccion_inconclusa"
+acabado = "block"
+varillas_expuestas = true
+n_zaguan = 1
+n_tinaco = 1

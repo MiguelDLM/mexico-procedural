@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Doble camellón", en = "Double median barrier" }
+regions = ["MX"]
+
+[params]
+tipo = "doble_camellon"
+largo = 11.43

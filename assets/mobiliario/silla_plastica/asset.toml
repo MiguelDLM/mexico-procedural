@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "silla_plastica"
+category = "mobiliario"
+version = "0.2.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["silla", "plástico", "monobloc", "fiesta", "puesto", "fonda", "apilable", "renta de mobiliario"]
+regions = ["MX"]
+period = { from = 1980 }
+
+[name]
+es = "Silla de plástico"
+en = "Plastic chair (monobloc)"
+
+[description]
+es = "Silla monobloc mexicana clásica: respaldo alto con ranuras verticales y remate redondeado, brazos que nacen del respaldo y bajan hasta las patas delanteras; la silla de fiestas, fondas y patios."
+en = "Classic Mexican monobloc armchair: tall backrest with vertical slots and a rolled top, arms flowing from the backrest down into the front legs; the chair of parties, eateries and patios."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe"]
+
+[budget]
+lod0 = 5000
+texel_density = 512
+
+[[parts]]
+name = "silla"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "plastico_pp"
+mass = { kg = 2.4 }
+joint = "root"
+detachable = false
+
+[[sockets]]
+name = "SOCKET_asiento"
+purpose = "Centre of the seat surface, for seating characters or placing objects."
+
+[[references]]
+kind = "estimate"
+citation = "Overall ≈ 54 × 56 × 80 cm with seat height ≈ 44 cm, from the maintainer's research notes (2026-12-01) on industrial monobloc chairs. Not yet verified against a manufacturer data sheet or a measured sample."
+used_for = ["SEAT_W", "SEAT_D", "altura_asiento", "BACK_H"]
+
+[[references]]
+kind = "estimate"
+citation = "U-channel legs, backrest curvature, recline range and slat layout estimated from common monobloc designs; needs measured samples."
+used_for = ["legs", "backrest", "inclinacion"]
+
+[[references]]
+kind = "catalogue"
+citation = "Datasheets of one-piece polypropylene armchairs (Arqmat 'Toledo Aire', 'Ikona', 'Fiona'): W 55–58 cm, L 53–58.5 cm, H 77.7–81.2 cm, seat height 44.5–47.5 cm, arm height 66–68.4 cm. https://cdn.shopify.com/s/files/1/0475/8264/2331/files/FT_TOLEDO_AIRE_SILLAS_ARQMAT.pdf, https://cdn.shopify.com/s/files/1/0475/8264/2331/files/FT_IKONA_SILLAS_ARQMAT.pdf, https://cdn.shopify.com/s/files/1/0475/8264/2331/files/FT_FIONA_SILLAS_ARQMAT.pdf"
+license = "cited-only"
+used_for = ["altura_asiento", "ARM_RISE", "SEAT_W", "SEAT_D", "overall size"]
+
+[[references]]
+kind = "photo"
+citation = "Three photos of the classic white monobloc armchair as commonly sold in Mexico, supplied by the maintainer (2026-12-01). Used for overall form only (arm growing from the backrest and bending into the front leg, D-shaped side opening, three round-ended slots, rolled top edge, dished seat); the images are not committed."
+license = "cited-only"
+used_for = ["backrest form", "arms", "legs", "slots", "L-section legs with square feet (maintainer description)"]
+
+[[changelog]]
+version = "0.2.0"
+date = "2026-12-01"
+summary = "Redesigned after the classic Mexican monobloc armchair and modelled as one moulded piece (signed-distance shapes with smooth unions): dished seat, curved backrest with rolled rim and round-ended slots, armrests growing out of the backrest and bending into the front legs. Parameters respaldo/n_barrotes replaced by n_ranuras; arms on by default."
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

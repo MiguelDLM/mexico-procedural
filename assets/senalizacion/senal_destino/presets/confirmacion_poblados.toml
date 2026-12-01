@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Confirmación de poblados (SID-11)", en = "Town distance confirmation (SID-11)" }
+regions = ["MX"]
+
+[params]
+tipo = "confirmacion_poblados"
+montaje = "doble_poste"
+tamano = "244"
+altura_libre = 1.80

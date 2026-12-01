@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "via_ferrea"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["vía", "tren", "ferrocarril", "riel", "durmiente", "balasto", "nom-050", "trocha"]
+regions = ["MX"]
+period = { from = 1950 }
+
+[name]
+es = "Vía férrea (trocha estándar 1,435 mm)"
+en = "Standard-gauge railway track (1,435 mm)"
+
+[description]
+es = "Tramo modular de vía férrea mexicana en trocha estándar de 1,435 mm conforme a la NOM-050-SCT2 / AREMA: cama de balasto trapezoidal, durmientes de concreto o madera, placas de asiento y rieles de acero perfil 115 RE."
+en = "Modular Mexican 1,435 mm standard-gauge railway track per NOM-050-SCT2 / AREMA: trapezoidal ballast bed, concrete or timber sleepers, tie plates and 115 RE steel rails."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 4000
+lod1 = 1500
+lod2 = 400
+texel_density = 512
+
+[[parts]]
+name = "balasto"
+role = "body"
+collision = "box"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "durmientes"
+role = "body"
+collision = "box"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "balasto"
+
+[[parts]]
+name = "rieles"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "balasto"
+
+[[references]]
+kind = "standard"
+citation = "NOM-050-SCT2-2017 / AREMA Manual for Railway Engineering: trocha estándar 1,435 mm entre caras internas de rieles, riel 115 RE (altura 168 mm, patín 140 mm, hongo 69 mm), durmientes de concreto 2.60 x 0.26 x 0.21 m a cada 0.60 m, balasto de 30 cm."
+used_for = ["trocha", "riel", "durmientes", "balasto"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing Mexican 1,435 mm standard-gauge railway track."

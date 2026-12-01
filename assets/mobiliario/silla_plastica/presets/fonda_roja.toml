@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Roja de fonda", en = "Red eatery chair" }
+
+[params]
+color = "rojo"
+n_ranuras = 2

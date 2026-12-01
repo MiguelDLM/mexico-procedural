@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "tinaco"
+category = "vivienda"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["tinaco", "azotea", "agua", "vivienda", "plomeria", "cisterna"]
+regions = ["MX"]
+period = { from = 1990 }
+
+[name]
+es = "Tinaco de azotea"
+en = "Mexican rooftop water tank"
+
+[description]
+es = "Tinaco mexicano de polietileno con costillas de refuerzo horizontales, tapa roscada, jarro de aire, válvula de descarga y base opcional de murete en cruz o estructura de herrería."
+en = "Mexican polyethylene rooftop water tank with horizontal stiffening ribs, threaded lid, air-vent pipe, discharge valve and optional cruciform masonry or steel stand."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 3500
+lod1 = 1200
+lod2 = 400
+texel_density = 256
+
+[[parts]]
+name = "base"
+role = "body"
+collision = "box"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "cylinder"
+physics_material = "plastico_pp"
+mass = { kg = 28.0 }
+joint = "fixed"
+detachable = false
+parent = "base"
+
+[[parts]]
+name = "tapa"
+role = "lid"
+collision = "cylinder"
+physics_material = "plastico_pp"
+mass = { kg = 2.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[parts]]
+name = "tuberia"
+role = "body"
+collision = "none"
+physics_material = "plastico_pp"
+mass = { kg = 3.0 }
+joint = "fixed"
+detachable = false
+parent = "cuerpo"
+
+[[references]]
+kind = "standard"
+citation = "NMX-C-374-ONNCCE (tinacos prefabricados de polietileno): capacidades comerciales típicas de 450 L (Ø0.85×0.99 m), 750 L (Ø1.10×1.05 m), 1,100 L (Ø1.10×1.40 m) y 2,500 L (Ø1.55×1.65 m), con jarro de aire superior y base rígida plana."
+used_for = ["capacidad", "tuberia", "base"]
+
+[[references]]
+kind = "estimate"
+citation = "Cruciform masonry support height (0.55 m) and tubular steel stand proportions estimated from standard Mexican residential rooftop installations and 3D Warehouse reference dbda31e8-03ad-41ca-b32c-fa02f9baa42c."
+used_for = ["soporte"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "Initial version with ribbed polyethylene tank, threaded lid, air vent, discharge valve and masonry/steel stand options."

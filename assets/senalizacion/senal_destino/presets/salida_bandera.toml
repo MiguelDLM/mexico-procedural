@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Salida en autopista — Bandera (SID-10)", en = "Expressway exit — Cantilever (SID-10)" }
+regions = ["MX"]
+
+[params]
+tipo = "salida_autopista"
+montaje = "bandera"
+tamano = "305"
+altura_libre = 5.50

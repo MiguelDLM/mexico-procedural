@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Autopista con placa adicional", en = "Expressway with supplementary plaque" }
+regions = ["MX"]
+
+[params]
+tipo = "preventiva"
+tamano = "117"
+altura_libre = 1.50
+tipo_poste = "canal_u"
+acabado_poste = "galvanizado"
+tablero_adicional = true

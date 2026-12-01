@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Farmacia entre comercios", en = "Mid-block pharmacy" }
+regions = ["MX"]
+
+[params]
+implantacion = "entre_comercios"
+tipo_cenefa = "alta"
+frente = 12.0
+fondo = 12.0
+paleta = "neutro"
+n_totem = 0

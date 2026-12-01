@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Mixto en armadura metálica", en = "Mixed access steel truss" }
+regions = ["MX"]
+
+[params]
+estructura = "armadura"
+acceso_izq = "rampa"
+acceso_der = "escalera"
+claro = 24.0
+galibo = 5.50
+ancho = 2.20
+color_acero = "gris"
+techumbre = false
+n_senales = 2
+n_anuncios = 0

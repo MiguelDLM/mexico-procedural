@@ -1,0 +1,145 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "tienda_conveniencia"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["tienda", "conveniencia", "comercio", "minisuper", "arquitectura", "esquina", "gasolinera", "tótem"]
+regions = ["MX"]
+period = { from = 1985 }
+
+[name]
+es = "Tienda de conveniencia"
+en = "Convenience store"
+
+[description]
+es = "Edificación comercial mexicana tipo tienda de conveniencia con interior hueco y muros sólidos, variantes de implantación (esquina, entre comercios, estación de servicio), marquesina, bolardos y tótem sin marcas reales."
+en = "Mexican convenience store building with hollow interior and solid walls, siting variants (corner, mid-block, service station), canopy fascia, bollards and brand-free pylon sign."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 12000
+lod1 = 5000
+lod2 = 1500
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "mesh"
+physics_material = "mamposteria"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "canceleria"
+role = "body"
+collision = "none"
+physics_material = "aluminio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "vidrios"
+role = "glass"
+collision = "box"
+physics_material = "vidrio"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "puerta_izq"
+role = "door"
+collision = "box"
+physics_material = "vidrio"
+mass = { kg = 35.0 }
+joint = "hinge"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "puerta_der"
+role = "door"
+collision = "box"
+physics_material = "vidrio"
+mass = { kg = 35.0 }
+joint = "hinge"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "marquesina"
+role = "canopy"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "bolardo"
+role = "body"
+repeat = "n_bolardos"
+collision = "cylinder"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "totem"
+role = "sign"
+repeat = "n_totem"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_entrada"
+purpose = "Exterior ground-level centre in front of the main entrance doors."
+
+[[sockets]]
+name = "SOCKET_interior"
+purpose = "Interior floor-level centre of the sales area for placing shelves and counters."
+
+[[brand_slots]]
+name = "cenefa_frontal"
+width_m = 12.0
+height_m = 0.55
+purpose = "Front canopy fascia band for store signage (brand-free default)."
+
+[[brand_slots]]
+name = "totem_cara"
+width_m = 1.50
+height_m = 3.20
+purpose = "Freestanding pylon sign face (brand-free default)."
+
+[[references]]
+kind = "standard"
+citation = "Normas Técnicas Complementarias para el Proyecto Arquitectónico (CDMX, SOBSE/SEDUVI) & Reglamentos de Publicidad Exterior: altura libre interior comercial >= 2.50 m (típica 3.00–3.50 m), voladizo de marquesina <= 1.00 m a >= 2.50 m de altura, tótem dentro de predio <= 8.50 m de altura."
+used_for = ["altura", "marquesina", "totem", "implantacion"]
+
+[[references]]
+kind = "literature"
+citation = "Manifestaciones de Impacto Ambiental (MIA) y tipología comercial mexicana de tiendas de conveniencia (120–220 m² construidos, 8–15 m de frente, área de ventas + bodega/cuarto frío trasera)."
+used_for = ["frente", "fondo", "bodega"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing brand-free Mexican convenience store typology with hollow interior and 3 siting variants."

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Autopista 4 islas", en = "Highway 4-island station" }
+regions = ["MX"]
+
+[params]
+n_islas = 4
+galibo = 5.50
+ancho_techumbre = 12.5
+paleta = "gris_oscuro"
+n_totem = 1
+tipo_totem = "monolito"

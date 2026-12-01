@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Bandera doble en armadura (SID-14)", en = "Truss double cantilever (SID-14)" }
+regions = ["MX"]
+
+[params]
+configuracion = "bandera_doble"
+estructura = "armadura"
+claro = 14.0
+galibo = 5.50
+n_tableros = 2
+acabado = "galvanizado"

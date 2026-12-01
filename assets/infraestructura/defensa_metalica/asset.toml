@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "defensa_metalica"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["defensa", "barrera", "contención", "carretera", "autopista", "nom-037", "sct", "guardarraíl"]
+regions = ["MX"]
+period = { from = 1980 }
+
+[name]
+es = "Defensa metálica carretera (NOM-037)"
+en = "Highway W-beam guardrail (NOM-037)"
+
+[description]
+es = "Barrera metálica de contención de doble cresta (tipo W) para carreteras mexicanas conforme a la NOM-037-SCT2, con postes metálicos, separadores y variantes simple, doble o con terminal abatible."
+en = "Mexican W-beam highway guardrail per NOM-037-SCT2, with steel posts, spacer blocks and single, double-median or flared end-terminal variants."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 3000
+lod1 = 1200
+lod2 = 400
+texel_density = 512
+
+[[parts]]
+name = "defensa"
+role = "body"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "reflejante"
+role = "decal"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 0.2 }
+joint = "fixed"
+detachable = false
+parent = "defensa"
+
+[[references]]
+kind = "standard"
+citation = "NOM-037-SCT2-2012 / NOM-037-SCT2/2020 (Barreras de protección en carreteras y vialidades urbanas): viga acanalada de doble cresta (31 cm de peralte, 8 cm de fondo), altura al centro de viga ~0.55–0.60 m (borde superior 0.71–0.76 m), separación entre postes 1.905 m o 3.81 m."
+used_for = ["largo", "tipo", "altura", "separacion_postes"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing NOM-037-SCT2 W-beam highway guardrail."

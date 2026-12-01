@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Chica (≈20 L)", en = "Small (≈20 L)" }
+
+[params]
+diametro = 0.32
+altura = 0.26

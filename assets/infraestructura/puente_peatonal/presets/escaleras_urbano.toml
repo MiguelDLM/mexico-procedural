@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Escaleras urbano con techumbre", en = "Urban stairs with canopy" }
+regions = ["MX"]
+
+[params]
+estructura = "armadura"
+acceso_izq = "escalera"
+acceso_der = "escalera"
+claro = 20.0
+galibo = 5.20
+ancho = 2.20
+color_acero = "negro"
+techumbre = true
+n_senales = 0
+n_anuncios = 1

@@ -1,0 +1,120 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "puente_peatonal"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["puente", "peatonal", "rampa", "escalera", "armadura", "trabe", "vialidad", "carretera", "accesibilidad"]
+regions = ["MX"]
+period = { from = 1970 }
+
+[name]
+es = "Puente peatonal"
+en = "Pedestrian overpass bridge"
+
+[description]
+es = "Puente peatonal mexicano paramétrico con variantes de rampas accesibles, escaleras o acceso mixto, en armadura metálica o trabe de concreto conforme a gálibos SICT y NTC CDMX."
+en = "Parametric Mexican pedestrian overpass bridge with accessible ramps, stairs, or mixed access, in steel truss or concrete girder per SICT and CDMX standards."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 25000
+lod1 = 10000
+lod2 = 2500
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "pasarela"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "accesos"
+role = "body"
+collision = "mesh"
+physics_material = "concreto"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "barandales"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "senal_puente"
+role = "sign"
+repeat = "n_senales"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = true
+break_impulse = 250.0
+parent = "pasarela"
+
+[[parts]]
+name = "anuncio"
+role = "sign"
+repeat = "n_anuncios"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "pasarela"
+
+[[brand_slots]]
+name = "cartelera_puente"
+width_m = 8.0
+height_m = 2.2
+purpose = "Espacio publicitario genérico en estructura superior o lateral del puente peatonal (sin marcas reales)."
+
+[[sockets]]
+name = "SOCKET_acceso_izq"
+purpose = "Ground-level reference at the left (-X) bridge pier."
+
+[[sockets]]
+name = "SOCKET_acceso_der"
+purpose = "Ground-level reference at the right (+X) bridge pier."
+
+[[references]]
+kind = "standard"
+citation = "SICT / NOM-004-SEDATU & Normas Técnicas Complementarias para el Proyecto Arquitectónico (CDMX, SOBSE/SEDUVI): gálibo vertical mínimo 5.00–5.50 m, ancho libre de pasarela >= 2.00 m, ancho de rampa >= 1.50 m, pendiente de rampa 6–8 %, escalones huella 28–30 cm / peralte 15–18 cm, barandal 1.20–1.40 m."
+used_for = ["galibo", "ancho", "pendiente_rampa", "escaleras", "barandales"]
+
+[[references]]
+kind = "estimate"
+citation = "Steel Warren truss member sizes (160–200 mm chords, 110 mm diagonals), concrete box girder depth (0.85 m), and pier column dimensions estimated from standard Mexican urban and highway pedestrian bridges."
+used_for = ["estructura", "armadura", "columnas"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing parametric Mexican pedestrian bridges (ramps, stairs, mixed; truss and concrete girder)."

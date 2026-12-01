@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Alumbrado metálico doble", en = "Double boulevard streetlamp" }
+regions = ["MX"]
+
+[params]
+tipo_poste = "alumbrado_doble"
+altura = "9.5"

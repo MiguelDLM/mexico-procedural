@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "silla_plegable_metal"
+category = "mobiliario"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["silla", "plegable", "metal", "acero", "fiesta", "evento", "renta de mobiliario"]
+regions = ["MX"]
+
+[name]
+es = "Silla plegable de metal"
+en = "Steel folding chair"
+
+[description]
+es = "Silla plegable de tubo de acero pintado con asiento y respaldo de lámina; plegable y animable mediante bisagras."
+en = "Painted steel-tube folding chair with pressed-steel seat and backrest; foldable and animatable through hinges."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe"]
+
+[budget]
+lod0 = 5000
+texel_density = 512
+
+[[parts]]
+name = "marco_frontal"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = { kg = 1.9 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "marco_trasero"
+role = "leg"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = { kg = 1.3 }
+joint = "hinge"
+detachable = false
+parent = "marco_frontal"
+
+[[parts]]
+name = "asiento"
+role = "seat"
+collision = "box"
+physics_material = "acero"
+mass = { kg = 1.0 }
+joint = "hinge"
+detachable = false
+parent = "marco_frontal"
+
+[[sockets]]
+name = "SOCKET_asiento"
+purpose = "Centre of the seat surface (open position)."
+
+[[references]]
+kind = "estimate"
+citation = "Overall ≈ 47 × 46 × 80 cm, seat height ≈ 45 cm, 22 mm (7/8 in) tube; estimated from common steel folding chairs sold in Mexico. Needs a measured sample or a manufacturer data sheet."
+used_for = ["TUBE_R", "X_F", "X_R", "F", "T", "R", "S", "SEAT_Z"]
+
+[[references]]
+kind = "estimate"
+citation = "Folding kinematics simplified: both hinges rotate linearly with `plegado`; the real seat/rear-frame linkage is not modelled."
+used_for = ["plegado"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "senal_vial"
+category = "senalizacion"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["señal", "señalética", "vial", "sct", "sict", "nom-034", "tránsito", "carretera", "alto"]
+regions = ["MX"]
+period = { from = 1994 }
+
+[name]
+es = "Señal vial vertical (NOM-034)"
+en = "Vertical road sign (NOM-034)"
+
+[description]
+es = "Señalización vial vertical baja conforme a la NOM-034-SCT2/SEDATU-2022: tablero en lámina galvanizada, cara reflejante intercambiable, herrajes de fijación y poste."
+en = "Low-mounted vertical road sign per NOM-034-SCT2/SEDATU-2022: galvanized steel sign blank, replaceable reflective face, mounting brackets and post."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 1000
+lod1 = 400
+lod2 = 100
+texel_density = 1024
+
+[[parts]]
+name = "poste"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "tablero"
+role = "body"
+collision = "convex"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = true
+break_impulse = 120.0
+parent = "poste"
+parent_socket = "SOCKET_tablero"
+
+[[parts]]
+name = "cara"
+role = "sign"
+collision = "none"
+physics_material = "lamina_galvanizada"
+mass = { kg = 0.05 }
+joint = "fixed"
+detachable = false
+parent = "tablero"
+
+[[sockets]]
+name = "SOCKET_tablero"
+purpose = "Mounting point on the front (-Y) face of the post where the sign board attaches."
+
+[[references]]
+kind = "standard"
+citation = "NOM-034-SCT2/SEDATU-2022, Señalización y dispositivos viales para calles y carreteras (DOF, 2023): tableros de señales preventivas (SP), restrictivas (SR, SR-6 Alto, SR-7 Ceda el paso) e informativas (SI), alturas libres urbana (2.00–2.50 m) y carretera (1.50 m)."
+used_for = ["tamano", "altura_libre", "tipo", "color_informativa"]
+
+[[references]]
+kind = "estimate"
+citation = "Post cross-sections (PTR 51/64 mm, 60.3 mm round pipe, 76x38 mm U-channel), 2 mm plate thickness, 12 mm rear stiffening flange and mounting bracket dimensions estimated from standard Mexican highway hardware specs."
+used_for = ["tipo_poste", "ceja_perimetral", "herrajes"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing NOM-034-SCT2/SEDATU-2022 low-mounted vertical road signs."

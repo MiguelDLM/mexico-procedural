@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Rampas en trabe de concreto", en = "Accessible ramps concrete girder" }
+regions = ["MX"]
+
+[params]
+estructura = "trabe_concreto"
+acceso_izq = "rampa"
+acceso_der = "rampa"
+claro = 22.0
+galibo = 5.50
+ancho = 2.40
+color_acero = "amarillo"
+techumbre = false

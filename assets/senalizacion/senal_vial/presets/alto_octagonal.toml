@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Alto octagonal (SR-6)", en = "Octagonal stop sign (SR-6)" }
+regions = ["MX"]
+
+[params]
+tipo = "alto"
+tamano = "86"
+altura_libre = 2.10
+tipo_poste = "ptr"
+acabado_poste = "galvanizado"

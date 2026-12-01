@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tienda en esquina", en = "Corner convenience store" }
+regions = ["MX"]
+
+[params]
+implantacion = "esquina"
+frente = 12.0
+fondo = 10.0
+altura = 3.40
+paleta = "neutro"
+n_bolardos = 4
+n_totem = 1

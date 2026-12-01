@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Entronque destinos (SID-9)", en = "Junction destinations (SID-9)" }
+regions = ["MX"]
+
+[params]
+tipo = "entronque_destinos"
+montaje = "doble_poste"
+tamano = "244"
+altura_libre = 1.80

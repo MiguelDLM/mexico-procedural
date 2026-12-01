@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Aviso: Límites de velocidad (SIR)", en = "Advisory: Speed limits (SIR)" }
+regions = ["MX"]
+
+[params]
+tipo = "aviso_seguridad"
+montaje = "doble_poste"
+tamano = "152"
+altura_libre = 1.60

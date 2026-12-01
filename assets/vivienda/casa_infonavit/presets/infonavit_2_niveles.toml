@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Infonavit 2 niveles", en = "Infonavit 2-storey house" }
+regions = ["MX"]
+
+[params]
+variante = "infonavit_2_niveles"
+acabado = "terracota"
+n_zaguan = 1
+n_tinaco = 1

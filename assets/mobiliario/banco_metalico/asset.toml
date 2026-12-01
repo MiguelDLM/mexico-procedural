@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "banco_metalico"
+category = "mobiliario"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["banco", "taburete", "metal", "vinil", "taquería", "fonda", "puesto"]
+regions = ["MX"]
+
+[name]
+es = "Banco metálico"
+en = "Metal stool"
+
+[description]
+es = "Banco redondo de tubo metálico con cojín de vinil y aro reposapiés, típico de taquerías y puestos callejeros."
+en = "Round metal-tube stool with a vinyl cushion and foot ring, typical of taco stands and street stalls."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe"]
+
+[budget]
+lod0 = 3000
+texel_density = 512
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "acero"
+mass = { kg = 2.2 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "asiento"
+role = "seat"
+collision = "cylinder"
+physics_material = "espuma"
+mass = { kg = 0.5 }
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_asiento"
+purpose = "Top centre of the cushion, for seating characters."
+
+[[references]]
+kind = "estimate"
+citation = "Seat heights 42–78 cm (low stools to counter stools), seat diameter 28–40 cm, ~23 mm tube; estimated from stools common at Mexican taco stands. Needs measured samples (counter height vs. stool height at real stands)."
+used_for = ["altura", "diametro", "TUBE_R", "splay"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Con transformador", en = "With transformer" }
+regions = ["MX"]
+
+[params]
+altura = "9.5"
+transformador = true
+luminaria = true
+doble_cruceta = true

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Preventiva urbana", en = "Urban warning sign" }
+regions = ["MX"]
+
+[params]
+tipo = "preventiva"
+tamano = "71"
+altura_libre = 2.10
+tipo_poste = "ptr"
+acabado_poste = "negro"
+tablero_adicional = false

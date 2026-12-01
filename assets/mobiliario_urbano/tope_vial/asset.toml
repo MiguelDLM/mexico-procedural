@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "tope_vial"
+category = "mobiliario_urbano"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["tope", "reductor", "velocidad", "boya", "vialeta", "nom-034", "calle", "vialidad"]
+regions = ["MX"]
+period = { from = 1970 }
+
+[name]
+es = "Tope vial y boyas (NOM-034)"
+en = "Speed bump and road studs (NOM-034)"
+
+[description]
+es = "Reductor de velocidad mexicano conforme a la NOM-034-SCT2/SEDATU-2022: tope parabólico, reductor trapezoidal (paso peatonal) o línea de boyas metálicas."
+en = "Mexican speed-calming device per NOM-034-SCT2/SEDATU-2022: parabolic speed bump, trapezoidal raised crosswalk or metallic road studs."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 1500
+lod1 = 600
+lod2 = 200
+texel_density = 512
+
+[[parts]]
+name = "cuerpo"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[references]]
+kind = "standard"
+citation = "NOM-034-SCT2/SEDATU-2022 (Dispositivos de control del tránsito): reductores de velocidad parabólicos (altura 8–10 cm, ancho 0.80–1.20 m), trapezoidales (meseta 2.50–4.00 m) y boyas metálicas (20 x 20 x 4.5 cm)."
+used_for = ["tipo", "ancho_calzada", "altura"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing NOM-034 speed bumps and metallic road studs."

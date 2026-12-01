@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Autopista 4 carriles", en = "4-lane expressway toll plaza" }
+regions = ["MX"]
+
+[params]
+n_carriles = 4
+galibo = 5.50
+paleta = "neutro"

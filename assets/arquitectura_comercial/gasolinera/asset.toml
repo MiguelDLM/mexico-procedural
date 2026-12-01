@@ -1,0 +1,101 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "gasolinera"
+category = "arquitectura_comercial"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["gasolinera", "estación", "servicio", "combustible", "techumbre", "dispensario", "tótem"]
+regions = ["MX"]
+period = { from = 1990 }
+
+[name]
+es = "Gasolinera (estación de servicio)"
+en = "Gas station (service station)"
+
+[description]
+es = "Estación de servicio mexicana genérica (sin marcas reales) con techumbre de islas, columnas estructurales, islas de despacho con dispensarios y bolardos de protección, y tótem de precios."
+en = "Generic brand-free Mexican service station with island canopy, structural columns, fuel islands with dispensers and protective bollards, and price pylon totem."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 15000
+lod1 = 6000
+lod2 = 1500
+texel_density = 256
+
+[[parts]]
+name = "estructura"
+role = "body"
+collision = "convex_decomposition"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "techumbre"
+role = "canopy"
+collision = "box"
+physics_material = "lamina_galvanizada"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "dispensario"
+role = "body"
+repeat = "n_islas"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[parts]]
+name = "totem_precios"
+role = "sign"
+repeat = "n_totem"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "estructura"
+
+[[sockets]]
+name = "SOCKET_tienda"
+purpose = "Recommended rear/side ground anchor for pairing a tienda_conveniencia building."
+
+[[brand_slots]]
+name = "cenefa_techumbre"
+width_m = 22.0
+height_m = 1.05
+purpose = "Canopy perimeter fascia band for station livery (brand-free default)."
+
+[[brand_slots]]
+name = "totem_precios_cara"
+width_m = 2.0
+height_m = 4.2
+purpose = "Pylon sign face for station brand and fuel price panels."
+
+[[references]]
+kind = "standard"
+citation = "NOM-005-ASEA-2016 (Diseño, construcción, operación y mantenimiento de Estaciones de Servicio): gálibo mínimo de techumbre >= 4.50 m (típico 5.00–5.50 m), separación entre islas de despacho y protecciones contra impacto."
+used_for = ["galibo", "n_islas", "bolardos"]
+
+[[references]]
+kind = "literature"
+citation = "Manifestaciones de Impacto Ambiental (MIA) de estaciones de servicio en México: techumbres de 18–26 m x 10–14 m, islas de 1.25 x 5.20 m, tótems de precios de 6.50–8.00 m."
+used_for = ["largo", "ancho", "totem_precios"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing brand-free Mexican gas station typology."

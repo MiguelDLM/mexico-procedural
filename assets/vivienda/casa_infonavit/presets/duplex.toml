@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Dúplex Infonavit", en = "Infonavit duplex" }
+regions = ["MX"]
+
+[params]
+variante = "infonavit_duplex"
+frente = 10.0
+fondo = 8.0
+acabado = "aplanado"
+barda_frontal = false
+n_zaguan = 0
+herreria_ventanas = true
+varillas_expuestas = false
+n_tinaco = 2

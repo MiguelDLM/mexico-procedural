@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Libramiento 2 carriles", en = "2-lane bypass toll plaza" }
+regions = ["MX"]
+
+[params]
+n_carriles = 2
+galibo = 5.50
+paleta = "gris_oscuro"

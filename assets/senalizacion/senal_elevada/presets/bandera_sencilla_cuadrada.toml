@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Bandera sencilla cuadrada (SID-13)", en = "Square single cantilever (SID-13)" }
+regions = ["MX"]
+
+[params]
+configuracion = "bandera_sencilla"
+estructura = "cuadrada"
+claro = 12.0
+galibo = 5.50
+n_tableros = 1
+acabado = "galvanizado"

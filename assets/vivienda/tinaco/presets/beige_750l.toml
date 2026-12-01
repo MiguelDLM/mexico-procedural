@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tinaco beige 750 L", en = "Beige 750 L rooftop tank" }
+regions = ["MX"]
+
+[params]
+capacidad = "750l"
+color = "beige"
+soporte = "murete_cruz"
+altura_base = 0.55
+con_tuberia = true

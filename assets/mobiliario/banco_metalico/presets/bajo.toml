@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Banquito bajo", en = "Low stool" }
+
+[params]
+altura = 0.45
+n_patas = 4
+aro = false
+estructura = "rojo"
+vinil = "negro"

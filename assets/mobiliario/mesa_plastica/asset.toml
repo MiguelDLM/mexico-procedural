@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "mesa_plastica"
+category = "mobiliario"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["mesa", "plástico", "fiesta", "puesto", "fonda", "renta de mobiliario"]
+regions = ["MX"]
+
+[name]
+es = "Mesa de plástico"
+en = "Plastic table"
+
+[description]
+es = "Mesa de plástico inyectado, cuadrada o redonda, con faldón y cuatro patas de inserción; típica de fiestas, fondas y puestos."
+en = "Injection-moulded plastic table, square or round, with a skirted top and four push-in legs; typical of parties, eateries and street stalls."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe"]
+
+[budget]
+lod0 = 5000
+texel_density = 512
+
+[[parts]]
+name = "cubierta"
+role = "body"
+collision = "box"
+physics_material = "plastico_pp"
+mass = { kg = 3.5 }
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "pata"
+role = "leg"
+repeat = 4
+collision = "cylinder"
+physics_material = "plastico_pp"
+mass = { kg = 0.4 }
+joint = "fixed"
+detachable = true
+break_impulse = 25.0
+parent = "cubierta"
+
+[[sockets]]
+name = "SOCKET_cubierta"
+purpose = "Centre of the table top surface, for placing objects."
+
+[[references]]
+kind = "estimate"
+citation = "Square tables of about 75 × 75 cm; from the maintainer's research notes (2026-12-01) on industrial plastic furniture. Height range 68–76 cm and leg/skirt details estimated; needs a measured sample or a manufacturer data sheet."
+used_for = ["ancho", "altura", "skirt", "legs"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version."

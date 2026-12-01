@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "En estación de servicio", en = "Service station store" }
+regions = ["MX"]
+
+[params]
+implantacion = "estacion_servicio"
+frente = 13.0
+fondo = 9.5
+altura = 3.50
+paleta = "gris_oscuro"
+n_bolardos = 6
+n_totem = 1

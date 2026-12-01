@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Carretera federal", en = "Federal highway" }
+regions = ["MX"]
+
+[params]
+ancho = 0.30
+alto = 0.75
+altura_libre = 0.80
+tipo_poste = "canal_u"
+color_cara = "blanco"

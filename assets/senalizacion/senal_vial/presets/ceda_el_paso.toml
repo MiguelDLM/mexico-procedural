@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Ceda el paso (SR-7)", en = "Yield sign (SR-7)" }
+regions = ["MX"]
+
+[params]
+tipo = "ceda_el_paso"
+tamano = "86"
+altura_libre = 2.10
+tipo_poste = "ptr"
+acabado_poste = "galvanizado"

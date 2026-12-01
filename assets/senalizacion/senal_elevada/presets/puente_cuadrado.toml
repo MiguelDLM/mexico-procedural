@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Tipo puente sección cuadrada (SID-15)", en = "Square box gantry (SID-15)" }
+regions = ["MX"]
+
+[params]
+configuracion = "puente"
+estructura = "cuadrada"
+claro = 12.0
+galibo = 5.50
+n_tableros = 2
+acabado = "gris"

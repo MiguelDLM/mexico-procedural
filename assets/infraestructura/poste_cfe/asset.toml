@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema = 1
+id = "poste_cfe"
+category = "infraestructura"
+version = "0.1.0"
+status = "draft"
+recipe = "recipe.py"
+tags = ["poste", "luz", "eléctrico", "concreto", "transformador", "luminaria", "calle"]
+regions = ["MX"]
+period = { from = 1970 }
+
+[name]
+es = "Poste de concreto eléctrico"
+en = "Concrete utility pole"
+
+[description]
+es = "Poste octagonal ahusado de concreto centrifugado típico de vialidades mexicanas (sin logotipos), con cruceta metálica, aisladores, transformador opcional y brazo de luminaria."
+en = "Tapered octagonal spun-concrete utility pole typical of Mexican streets (brand-free), with steel crossarm, insulators, optional pole-mounted transformer and streetlamp arm."
+
+[[authors]]
+name = "México Procedural contributors"
+roles = ["recipe", "references"]
+
+[budget]
+lod0 = 2500
+lod1 = 1000
+lod2 = 300
+texel_density = 256
+
+[[parts]]
+name = "poste"
+role = "body"
+collision = "cylinder"
+physics_material = "concreto"
+mass = "derived"
+joint = "root"
+detachable = false
+
+[[parts]]
+name = "herrajes"
+role = "body"
+collision = "box"
+physics_material = "acero"
+mass = "derived"
+joint = "fixed"
+detachable = false
+parent = "poste"
+
+[[sockets]]
+name = "SOCKET_cable"
+purpose = "Top crossarm anchor for overhead power line splines."
+
+[[references]]
+kind = "standard"
+citation = "Especificación CFE J6200-01 / postes de concreto reforzado octagonales ahusados (PCR): longitudes nominales 9 m, 11 m, 13 m (altura libre ~7.5–11.5 m sobre banqueta), diámetro punta ~15 cm, base ~30–36 cm, crucetas PT-200 (2.0 m)."
+used_for = ["altura", "conicidad", "cruceta"]
+
+[[references]]
+kind = "estimate"
+citation = "Distribution transformer drum (0.45 m diameter x 0.85 m) and curved streetlamp arm dimensions estimated from standard Mexican urban utility poles."
+used_for = ["transformador", "luminaria"]
+
+[[changelog]]
+version = "0.1.0"
+date = "2026-12-01"
+summary = "First version implementing generic Mexican octagonal concrete utility pole."

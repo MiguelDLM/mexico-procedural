@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 México Procedural contributors
+# SPDX-License-Identifier: CC-BY-4.0
+[preset]
+name = { es = "Entre comercios (medianeras)", en = "Mid-block store (party walls)" }
+regions = ["MX"]
+
+[params]
+implantacion = "entre_comercios"
+frente = 10.0
+fondo = 11.0
+altura = 3.30
+paleta = "terracota"
+n_bolardos = 0
+n_totem = 0
